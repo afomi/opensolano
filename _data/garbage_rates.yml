@@ -14,8 +14,8 @@ cities:
     hauler: Recology
     medium: 33.89
     large: 38.30
-    effective: 2025-10-01
-    source: "https://www.recology.com/recology-dixon/your-three-carts/"
+    effective: 2026-10-01
+    source: "https://www.recology.com/recology-dixon/your-three-carts-rates/"
   - name: Fairfield # its 2026 rate sheet hasn't been read yet
     hauler: Republic Services
     source: "https://www.fairfield.ca.gov/government/city-departments/public-works/solid-waste-and-recycling/residential-services"
