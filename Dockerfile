@@ -1,5 +1,5 @@
 ## Build stage: build the Jekyll site with Node/PostCSS
-FROM ruby:3.3.6-slim AS builder
+FROM ruby:4.0.10-slim AS builder
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -25,10 +25,10 @@ RUN npm ci
 # Copy the rest of the repo and build the site
 COPY . .
 ENV JEKYLL_ENV=production NODE_ENV=production
-RUN bundle exec jekyll build
+RUN npm run build
 
 ## Runtime stage: nginx serving the static site with HTTP Basic Auth
-FROM nginx:1.27-alpine
+FROM nginx:1.29-alpine
 
 RUN apk add --no-cache bash openssl
 
