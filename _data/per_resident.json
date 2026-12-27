@@ -1,0 +1,95 @@
+{
+  "fiscal_year": "FY 2024-25",
+  "fetched_on": "2026-12-27",
+  "sources": {
+    "spending": "https://bythenumbers.sco.ca.gov/d/ju3w-4gxp",
+    "revenue": "https://bythenumbers.sco.ca.gov/d/rrtv-rsj9",
+    "lane_miles": "https://mtc.ca.gov/digital-library/5099739-pavement-condition-index-pci-bay-area-jurisdictions-2024"
+  },
+  "cities": [
+    {
+      "name": "Benicia",
+      "population": 26195,
+      "spending": 3428,
+      "police": 523,
+      "fire": 472,
+      "parks": 169,
+      "streets": 133,
+      "property_tax": 889,
+      "lane_miles": 197.7,
+      "lane_miles_per_1000": 7.5
+    },
+    {
+      "name": "Dixon",
+      "population": 20174,
+      "spending": 2278,
+      "police": 420,
+      "fire": 360,
+      "parks": 166,
+      "streets": 69,
+      "property_tax": 450,
+      "lane_miles": 158.2,
+      "lane_miles_per_1000": 7.8
+    },
+    {
+      "name": "Fairfield",
+      "population": 120720,
+      "spending": 2761,
+      "police": 510,
+      "fire": 291,
+      "parks": 84,
+      "streets": 53,
+      "property_tax": 390,
+      "lane_miles": 793.0,
+      "lane_miles_per_1000": 6.6
+    },
+    {
+      "name": "Rio Vista",
+      "population": 10338,
+      "spending": 2342,
+      "police": 415,
+      "fire": 354,
+      "parks": 36,
+      "streets": 56,
+      "property_tax": 409,
+      "lane_miles": 54.7,
+      "lane_miles_per_1000": 5.3
+    },
+    {
+      "name": "Suisun City",
+      "population": 29036,
+      "spending": 1911,
+      "police": 398,
+      "fire": 188,
+      "parks": 41,
+      "streets": 68,
+      "property_tax": 228,
+      "lane_miles": 153.6,
+      "lane_miles_per_1000": 5.3
+    },
+    {
+      "name": "Vacaville",
+      "population": 103181,
+      "spending": 3331,
+      "police": 572,
+      "fire": 237,
+      "parks": 115,
+      "streets": 63,
+      "property_tax": 483,
+      "lane_miles": 696.3,
+      "lane_miles_per_1000": 6.7
+    },
+    {
+      "name": "Vallejo",
+      "population": 122207,
+      "spending": 2449,
+      "police": 471,
+      "fire": 296,
+      "parks": 0,
+      "streets": 80,
+      "property_tax": 340,
+      "lane_miles": 744.4,
+      "lane_miles_per_1000": 6.1
+    }
+  ]
+}
