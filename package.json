@@ -22,5 +22,8 @@
   "bugs": {
     "url": "https://github.com/afomi/jekyll-with-tailwind-to-s3-via-github-actions/issues"
   },
-  "homepage": "https://github.com/afomi/jekyll-with-tailwind-to-s3-via-github-actions#readme"
+  "homepage": "https://github.com/afomi/jekyll-with-tailwind-to-s3-via-github-actions#readme",
+  "overrides": {
+    "postcss-selector-parser": "^6.1.6"
+  }
 }
