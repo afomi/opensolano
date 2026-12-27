@@ -1,9 +1,11 @@
 {
   "fiscal_year": "FY 2024-25",
   "fetched_on": "2026-12-27",
+  "tax_rate_year": "2026-27",
   "sources": {
     "spending": "https://bythenumbers.sco.ca.gov/d/ju3w-4gxp",
     "revenue": "https://bythenumbers.sco.ca.gov/d/rrtv-rsj9",
+    "tax_rates": "https://content.solanocounty.gov/sites/default/files/2026-10/General_Tax_Rates_by_City_2627.pdf",
     "lane_miles": "https://mtc.ca.gov/digital-library/5099739-pavement-condition-index-pci-bay-area-jurisdictions-2024"
   },
   "cities": [
@@ -16,6 +18,7 @@
       "parks": 169,
       "streets": 133,
       "property_tax": 889,
+      "property_tax_rate": 1.134905,
       "lane_miles": 197.7,
       "lane_miles_per_1000": 7.5
     },
@@ -28,6 +31,7 @@
       "parks": 166,
       "streets": 69,
       "property_tax": 450,
+      "property_tax_rate": 1.107488,
       "lane_miles": 158.2,
       "lane_miles_per_1000": 7.8
     },
@@ -40,6 +44,7 @@
       "parks": 84,
       "streets": 53,
       "property_tax": 390,
+      "property_tax_rate": 1.121057,
       "lane_miles": 793.0,
       "lane_miles_per_1000": 6.6
     },
@@ -52,6 +57,7 @@
       "parks": 36,
       "streets": 56,
       "property_tax": 409,
+      "property_tax_rate": 1.079695,
       "lane_miles": 54.7,
       "lane_miles_per_1000": 5.3
     },
@@ -64,6 +70,7 @@
       "parks": 41,
       "streets": 68,
       "property_tax": 228,
+      "property_tax_rate": 1.121587,
       "lane_miles": 153.6,
       "lane_miles_per_1000": 5.3
     },
@@ -76,6 +83,7 @@
       "parks": 115,
       "streets": 63,
       "property_tax": 483,
+      "property_tax_rate": 1.15319,
       "lane_miles": 696.3,
       "lane_miles_per_1000": 6.7
     },
@@ -88,6 +96,7 @@
       "parks": 0,
       "streets": 80,
       "property_tax": 340,
+      "property_tax_rate": 1.119188,
       "lane_miles": 744.4,
       "lane_miles_per_1000": 6.1
     }
