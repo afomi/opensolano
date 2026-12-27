@@ -831,6 +831,8 @@ layout: default
     fetch('https://touchpoints.app/api/forms/5ef12d1e-ff7b-407a-9b67-0c7d7ad1d8bd/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      // Send the full page address, so each idea is stored with its parcel.
+      referrerPolicy: 'no-referrer-when-downgrade',
       body: params.toString()
     })
     .then(function(res) {
