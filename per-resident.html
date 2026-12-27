@@ -47,6 +47,38 @@ permalink: /per-resident/
     </table>
   </div>
 
+  {% assign g = site.data.garbage_rates %}
+  <h2 class="mt-12 text-xl font-bold text-gray-900">Garbage, per home each month</h2>
+  <p class="mt-4 max-w-prose text-gray-700">
+    Weekly pickup for one home, priced by the size of the garbage cart, with recycling and organics included.
+    These are standard rates, and discounts may be available.
+  </p>
+  <div class="mt-6 overflow-x-auto">
+    <table class="w-full max-w-4xl border-collapse text-right tabular-nums">
+      <thead>
+        <tr class="border-b-2 border-gray-200 text-sm text-gray-900">
+          <th scope="col" class="py-3 pr-4 text-left">City</th>
+          <th scope="col" class="px-4 py-3">32-gallon cart</th>
+          <th scope="col" class="px-4 py-3">95 or 96-gallon cart</th>
+          <th scope="col" class="px-4 py-3">Rate since</th>
+          <th scope="col" class="px-4 py-3 text-left">Source</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 text-gray-700">
+        {% for c in g.cities %}
+        <tr>
+          <th scope="row" class="py-3 pr-4 text-left font-medium whitespace-nowrap text-gray-900">{{ c.name }}</th>
+          <td class="px-4 py-3">{% if c.medium %}${{ c.medium | number_with_delimiter: ",", 2 }}{% elsif c.large %}Not offered{% else %}Not found yet{% endif %}</td>
+          <td class="px-4 py-3">{% if c.large %}${{ c.large | number_with_delimiter: ",", 2 }}{% else %}Not found yet{% endif %}</td>
+          <td class="px-4 py-3 whitespace-nowrap">{% if c.effective %}{{ c.effective | date: "%b %Y" }}{% endif %}</td>
+          <td class="px-4 py-3 text-left"><a class="text-teal-700 underline" href="{{ c.source }}">{{ c.hauler }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-4 text-sm text-gray-600">Checked {{ g.checked_on | date: "%B %-d, %Y" }}.</p>
+
   <h2 class="mt-12 text-xl font-bold text-gray-900">Reading the numbers</h2>
   <ul class="mt-4 max-w-prose list-disc space-y-2 pl-5 text-gray-700">
     <li>
