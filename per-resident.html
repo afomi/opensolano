@@ -1,0 +1,85 @@
+---
+layout: default
+title: "Per Resident: Solano's Seven Cities Side by Side"
+description: "What each Solano County city spends, collects in property tax and maintains in roads for every resident, from State Controller and MTC data."
+permalink: /per-resident/
+---
+{% assign d = site.data.per_resident %}
+<main class="mx-auto max-w-7xl px-6 pt-28 pb-16 lg:px-8">
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Per resident</h1>
+  <p class="mt-4 max-w-prose text-lg text-gray-600">
+    A city budget is easier to picture one person at a time.
+    Here is what each Solano city spent, collected and maintained for every resident in {{ d.fiscal_year }}.
+  </p>
+
+  <div class="mt-10 overflow-x-auto">
+    <table class="w-full border-collapse text-right tabular-nums">
+      <thead>
+        <tr class="border-b-2 border-gray-200 text-sm text-gray-900">
+          <th scope="col" class="py-3 pr-4 text-left">City</th>
+          <th scope="col" class="px-4 py-3">Residents</th>
+          <th scope="col" class="px-4 py-3">All city spending</th>
+          <th scope="col" class="px-4 py-3">Police</th>
+          <th scope="col" class="px-4 py-3">Fire</th>
+          <th scope="col" class="px-4 py-3">Parks</th>
+          <th scope="col" class="px-4 py-3">Streets</th>
+          <th scope="col" class="px-4 py-3">Property tax to the city</th>
+          <th scope="col" class="px-4 py-3">Lane miles per 1,000 residents</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 text-gray-700">
+        {% for c in d.cities %}
+        <tr>
+          <th scope="row" class="py-3 pr-4 text-left font-medium whitespace-nowrap text-gray-900">{{ c.name }}</th>
+          <td class="px-4 py-3">{{ c.population | number_with_delimiter }}</td>
+          <td class="px-4 py-3 font-semibold text-gray-900">${{ c.spending | number_with_delimiter }}</td>
+          <td class="px-4 py-3">${{ c.police | number_with_delimiter }}</td>
+          <td class="px-4 py-3">${{ c.fire | number_with_delimiter }}</td>
+          <td class="px-4 py-3">{% if c.parks == 0 %}None reported{% else %}${{ c.parks | number_with_delimiter }}{% endif %}</td>
+          <td class="px-4 py-3">${{ c.streets | number_with_delimiter }}</td>
+          <td class="px-4 py-3">${{ c.property_tax | number_with_delimiter }}</td>
+          <td class="px-4 py-3">{{ c.lane_miles_per_1000 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-12 text-xl font-bold text-gray-900">Reading the numbers</h2>
+  <ul class="mt-4 max-w-prose list-disc space-y-2 pl-5 text-gray-700">
+    <li>
+      Cities run different services, so totals aren't like for like.
+      One city's total may include water or sewer service that a separate district provides elsewhere.
+    </li>
+    <li>
+      Vallejo reports no parks spending because the Greater Vallejo Recreation District, a separate agency, runs its parks.
+    </li>
+    <li>
+      Police, fire, parks and streets are operating costs.
+      Construction and equipment are counted only in all city spending.
+    </li>
+    <li>
+      Property tax is the share that reaches the city, not a homeowner's whole bill.
+      The county, schools and special districts receive the rest.
+    </li>
+    <li>
+      Lane miles are from 2024.
+      A two-lane street one mile long is two lane miles.
+    </li>
+  </ul>
+
+  <h2 class="mt-10 text-xl font-bold text-gray-900">Sources</h2>
+  <ul class="mt-4 max-w-prose list-disc space-y-2 pl-5 text-gray-700">
+    <li>
+      California State Controller:
+      <a class="text-teal-700 underline" href="{{ d.sources.spending }}">city expenditures</a>
+      and
+      <a class="text-teal-700 underline" href="{{ d.sources.revenue }}">city revenues</a>, as each city reported them, with the Controller's population estimates.
+      Retrieved {{ d.fetched_on | date: "%B %-d, %Y" }}.
+    </li>
+    <li>
+      Metropolitan Transportation Commission:
+      <a class="text-teal-700 underline" href="{{ d.sources.lane_miles }}">pavement condition and lane miles, 2024</a>.
+    </li>
+  </ul>
+</main>
