@@ -25,6 +25,7 @@ permalink: /per-resident/
           <th scope="col" class="px-4 py-3">Streets</th>
           <th scope="col" class="px-4 py-3">Property tax to the city</th>
           <th scope="col" class="px-4 py-3">Lane miles per 1,000 residents</th>
+          <th scope="col" class="px-4 py-3">Property tax rate, {{ d.tax_rate_year }}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-100 text-gray-700">
@@ -39,6 +40,7 @@ permalink: /per-resident/
           <td class="px-4 py-3">${{ c.streets | number_with_delimiter }}</td>
           <td class="px-4 py-3">${{ c.property_tax | number_with_delimiter }}</td>
           <td class="px-4 py-3">{{ c.lane_miles_per_1000 }}</td>
+          <td class="px-4 py-3">{{ c.property_tax_rate | round: 3 }}%</td>
         </tr>
         {% endfor %}
       </tbody>
@@ -63,6 +65,11 @@ permalink: /per-resident/
       The county, schools and special districts receive the rest.
     </li>
     <li>
+      The property tax rate is what an owner pays on assessed value, in each city's main tax rate area.
+      It is the statewide 1% plus voter-approved debt, mostly for schools and the community college.
+      Rates vary by neighborhood, and a bill can add flat charges on top.
+    </li>
+    <li>
       Lane miles are from 2024.
       A two-lane street one mile long is two lane miles.
     </li>
@@ -76,6 +83,10 @@ permalink: /per-resident/
       and
       <a class="text-teal-700 underline" href="{{ d.sources.revenue }}">city revenues</a>, as each city reported them, with the Controller's population estimates.
       Retrieved {{ d.fetched_on | date: "%B %-d, %Y" }}.
+    </li>
+    <li>
+      Solano County Auditor-Controller:
+      <a class="text-teal-700 underline" href="{{ d.sources.tax_rates }}">general tax rates by city, {{ d.tax_rate_year }}</a>.
     </li>
     <li>
       Metropolitan Transportation Commission:

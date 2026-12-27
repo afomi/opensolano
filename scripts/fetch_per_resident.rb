@@ -21,6 +21,15 @@ LANE_MILES = {
   "Suisun City" => 153.6, "Vacaville" => 696.3, "Vallejo" => 744.4
 }
 
+# Total property tax rate, percent of assessed value, in each city's main tax
+# rate area for 2026-27. The county publishes a PDF only, so update by hand.
+TAX_RATE_YEAR = "2026-27"
+TAX_RATE_SOURCE = "https://content.solanocounty.gov/sites/default/files/2026-10/General_Tax_Rates_by_City_2627.pdf"
+TAX_RATES = {
+  "Benicia" => 1.134905, "Dixon" => 1.107488, "Fairfield" => 1.121057, "Rio Vista" => 1.079695,
+  "Suisun City" => 1.121587, "Vacaville" => 1.153190, "Vallejo" => 1.119188
+}
+
 SERVICES = {
   "police" => "Police_Current Expenditures",
   "fire" => "Fire_Current Expenditures",
@@ -64,6 +73,7 @@ cities = CITIES.map do |name|
   taxes = property.select { |r| r["entity_name"] == name && r["line_description"] !~ /Transfer/ }
   abort "FAILED: no property tax lines for #{name}" if taxes.empty?
   row["property_tax"] = per_resident.(taxes.sum { |r| r["value"].to_f })
+  row["property_tax_rate"] = TAX_RATES.fetch(name)
   row["lane_miles"] = LANE_MILES.fetch(name)
   row["lane_miles_per_1000"] = (LANE_MILES.fetch(name) * 1000 / population).round(1)
   row
@@ -72,9 +82,11 @@ end
 data = {
   "fiscal_year" => "FY 2024-25",
   "fetched_on" => Date.today.iso8601,
+  "tax_rate_year" => TAX_RATE_YEAR,
   "sources" => {
     "spending" => "#{SCO}/d/#{EXPENDITURES}",
     "revenue" => "#{SCO}/d/#{REVENUES}",
+    "tax_rates" => TAX_RATE_SOURCE,
     "lane_miles" => LANE_MILES_SOURCE
   },
   "cities" => cities
