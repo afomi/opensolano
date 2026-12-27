@@ -68,8 +68,8 @@ permalink: /per-resident/
         {% for c in g.cities %}
         <tr>
           <th scope="row" class="py-3 pr-4 text-left font-medium whitespace-nowrap text-gray-900">{{ c.name }}</th>
-          <td class="px-4 py-3">{% if c.medium %}${{ c.medium | number_with_delimiter: ",", 2 }}{% elsif c.large %}Not offered{% else %}Not found yet{% endif %}</td>
-          <td class="px-4 py-3">{% if c.large %}${{ c.large | number_with_delimiter: ",", 2 }}{% else %}Not found yet{% endif %}</td>
+          <td class="px-4 py-3">{% if c.medium %}${{ c.medium | number_with_delimiter: ",", 2 }}{% elsif c.large %}Not offered{% else %}See source{% endif %}</td>
+          <td class="px-4 py-3">{% if c.large %}${{ c.large | number_with_delimiter: ",", 2 }}{% else %}See source{% endif %}</td>
           <td class="px-4 py-3 whitespace-nowrap">{% if c.effective %}{{ c.effective | date: "%b %Y" }}{% endif %}</td>
           <td class="px-4 py-3 text-left"><a class="text-teal-700 underline" href="{{ c.source }}">{{ c.hauler }}</a></td>
         </tr>
