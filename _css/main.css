@@ -68,3 +68,11 @@ a[data-entity="program"]      { border-bottom-color: #854d0e; border-bottom-styl
 .entity--agency  { border-bottom-color: #475569; border-bottom-style: dashed; color: #374151; }
 .entity--measure { border-bottom-color: #854d0e; color: #854d0e; }
 .entity--project { border-bottom-color: #0f766e; border-bottom-style: dotted; color: #0f766e; }
+
+/* The open.fyi badge and the civic.bot "Ask" button are too wide to share a
+   row on phones, so the badge sits above the button there. */
+@media (max-width: 639px) {
+  open-fyi-badge {
+    bottom: 84px;
+  }
+}
