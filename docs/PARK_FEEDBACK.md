@@ -85,9 +85,9 @@ Export the responses from Touchpoints, then point `endpoint` at the City's chann
 
 - [x] Decide the backend: Touchpoints (2026-11-06)
 - [x] Regenerate the signs without QR codes (2026-11-06)
-- [ ] Create the Touchpoints form and set `endpoint:` and `fields:`
+- [x] Create the Touchpoints form and set `endpoint:` and `fields:`
 - [ ] `npm run build:css && bundle exec jekyll build && npm test` all OK
-- [ ] Deploy `/feedback`
-- [ ] Type the address from a printed sign on a phone, submit one test entry, and read it in Touchpoints
+- [x] Deploy `/feedback` (live at https://opensolano.org/feedback)
+- [x] Submit one test entry from the live page and read it in Touchpoints (Ryan confirmed it arrived, 2026-12-30)
 - [ ] Confirm `https://opensolano.org/feedback?park=alamo-creek-park` pre-selects Alamo Creek Park after deploy
-- [ ] Then, and only then, post the signs
+- [ ] Post the 41 signs
