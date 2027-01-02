@@ -78,91 +78,36 @@ permalink: /experiments/taxpayer-receipt
     font-style: italic;
   }
 
-  /* --- TOGGLE --- */
-  .toggle-bar {
+  /* --- PROPOSED TAXES --- */
+  .proposal-bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
+    gap: 0.5rem 1rem;
     margin-bottom: 2rem;
     padding: 1rem 1.25rem;
     background: #fff;
     border: 1px solid var(--rule);
     border-radius: 2px;
+    font-size: 0.9rem;
   }
 
-  .toggle-label {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--muted);
-    cursor: pointer;
-    transition: color 0.3s;
-    user-select: none;
-  }
-
-  .toggle-label.active {
-    color: var(--ink);
-  }
-
-  .toggle-label.proposed-label.active {
-    color: var(--amber);
-  }
-
-  .toggle-switch {
-    position: relative;
-    width: 52px;
-    height: 28px;
-    flex-shrink: 0;
-  }
-
-  .toggle-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .toggle-track {
-    position: absolute;
-    inset: 0;
-    background: var(--blue-deep);
-    border-radius: 14px;
-    cursor: pointer;
-    transition: background 0.3s;
-  }
-
-  .toggle-switch input:checked + .toggle-track {
-    background: var(--amber);
-  }
-
-  .toggle-track::after {
-    content: '';
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 22px;
-    height: 22px;
+  .proposal-bar select {
+    max-width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--muted);
+    border-radius: 2px;
     background: #fff;
-    border-radius: 50%;
-    transition: transform 0.3s;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    font: inherit;
   }
 
-  .toggle-switch input:checked + .toggle-track::after {
-    transform: translateX(24px);
+  .proposal-note {
+    flex-basis: 100%;
+    color: var(--muted);
   }
 
-  .toggle-delta {
-    font-family: var(--mono);
-    font-size: 0.8rem;
-    color: var(--amber);
-    font-weight: 600;
-    opacity: 0;
-    transition: opacity 0.4s;
-    margin-left: auto;
-  }
-
-  .toggle-delta.visible {
-    opacity: 1;
+  .proposal-note:empty {
+    display: none;
   }
 
   /* --- SANKEY CONTAINER --- */
@@ -347,21 +292,6 @@ permalink: /experiments/taxpayer-receipt
     white-space: nowrap;
   }
 
-  .receipt-line-delta {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--amber);
-    font-weight: 600;
-    margin-left: 0.5rem;
-    opacity: 0;
-    transition: opacity 0.3s;
-    white-space: nowrap;
-  }
-
-  .receipt-line-delta.visible {
-    opacity: 1;
-  }
-
 
 
 
@@ -397,84 +327,16 @@ permalink: /experiments/taxpayer-receipt
     text-align: center;
   }
 
-  /* --- VENDOR FEE CALLOUT --- */
-  .vendor-callout {
-    max-width: 520px;
-    margin-top: 1.25rem;
-    padding: 1.25rem 1.5rem;
+  /* --- PROPOSED LINES IN RECEIPT --- */
+  .receipt-proposal {
+    padding: 0.5rem 1.5rem;
     background: var(--new-tax-bg);
-    border: 1px solid rgba(196, 113, 10, 0.2);
-    border-left: 3px solid var(--amber);
-    border-radius: 0 2px 2px 0;
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
-    transition: opacity 0.5s, max-height 0.5s, margin 0.5s, padding 0.5s;
-    margin-top: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  .vendor-callout.visible {
-    opacity: 1;
-    max-height: 300px;
-    margin-top: 1.25rem;
-    padding: 1.25rem 1.5rem;
-  }
-
-  .vendor-callout-title {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: var(--amber);
-    margin-bottom: 0.4rem;
-  }
-
-  .vendor-callout p {
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-
-  .vendor-callout .figure {
-    font-family: var(--mono);
+    font-size: 0.85rem;
     font-weight: 600;
   }
 
-  .vendor-callout .punchline {
-    display: block;
-    margin-top: 0.5rem;
-    font-style: italic;
-    color: var(--muted);
-  }
-
-  /* --- NEW TAX LINES IN RECEIPT --- */
   .receipt-line.new-tax {
     background: var(--new-tax-bg);
-    border-left: 2px solid var(--amber);
-    padding-left: calc(1.5rem - 2px);
-    opacity: 0;
-    max-height: 0;
-    overflow: hidden;
-    padding-top: 0;
-    padding-bottom: 0;
-    transition: opacity 0.4s, max-height 0.4s, padding 0.4s;
-  }
-
-  .receipt-line.new-tax.visible {
-    opacity: 1;
-    max-height: 3rem;
-    padding-top: 0.45rem;
-    padding-bottom: 0.45rem;
-  }
-
-  .receipt-line.new-tax .receipt-line-label {
-    color: var(--amber);
-    font-weight: 500;
-  }
-
-  .receipt-line.new-tax .receipt-line-amount {
-    color: var(--amber);
   }
 
   /* --- SUMMARY STATS ROW --- */
@@ -508,20 +370,6 @@ permalink: /experiments/taxpayer-receipt
     line-height: 1.2;
   }
 
-  .stat-value .stat-delta {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--amber);
-    font-weight: 600;
-    margin-left: 0.35rem;
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-
-  .stat-value .stat-delta.visible {
-    opacity: 1;
-  }
-
   .stat-note {
     font-family: var(--mono);
     font-size: 0.62rem;
@@ -551,13 +399,11 @@ permalink: /experiments/taxpayer-receipt
 
   /* --- RESPONSIVE --- */
   @media (max-width: 640px) {
-    .page { padding: 1.25rem 1rem 3rem; }
+    .page { padding: 7rem 1rem 3rem; }
+    .receipt-proposal { padding: 0.5rem 1rem; }
     .header h1 { font-size: 1.6rem; }
-    .toggle-bar { flex-wrap: wrap; gap: 0.5rem; }
-    .toggle-delta { margin-left: 0; width: 100%; text-align: center; margin-top: 0.25rem; }
     .sankey-container { padding: 1rem 0.5rem; }
     .receipt { max-width: 100%; }
-    .vendor-callout { max-width: 100%; }
     .receipt-line { padding: 0.4rem 1rem; }
     .receipt-total { padding: 0.65rem 1rem; }
     .receipt-footer { padding: 0.75rem 1rem 1rem; }
@@ -565,7 +411,6 @@ permalink: /experiments/taxpayer-receipt
     .receipt-header { padding: 1rem 1rem 0.75rem; }
     .receipt-input-row { padding: 0.75rem 1rem; }
     .pension-callout { flex-direction: column; gap: 0.5rem; }
-    .receipt-line.new-tax { padding-left: calc(1rem - 2px); }
   }
 </style>
 
@@ -586,12 +431,12 @@ permalink: /experiments/taxpayer-receipt
   <div class="stats-row">
     <div class="stat-card">
       <div class="stat-label">General Fund Revenue</div>
-      <div class="stat-value" id="stat-revenue">${{ revenue_m }}M<span class="stat-delta" id="delta-revenue"></span></div>
+      <div class="stat-value" id="stat-revenue">${{ revenue_m }}M</div>
       <div class="stat-note">Actual, all sources, FY 2023-24</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Per Capita Contribution</div>
-      <div class="stat-value" id="stat-percapita">${{ per_resident }}<span class="stat-delta" id="delta-percapita"></span></div>
+      <div class="stat-value" id="stat-percapita">${{ per_resident }}</div>
       <div class="stat-note">Population: {{ city.population | number_with_delimiter }}</div>
     </div>
     <div class="stat-card">
@@ -606,16 +451,23 @@ permalink: /experiments/taxpayer-receipt
     </div>
   </div>
 
-  <!-- TOGGLE -->
-  <div class="toggle-bar">
-    <span class="toggle-label current-label active" id="label-current">FY 2023-24 Actual</span>
-    <label class="toggle-switch">
-      <input type="checkbox" id="toggle-proposed">
-      <span class="toggle-track"></span>
-    </label>
-    <span class="toggle-label proposed-label" id="label-proposed">With Proposed Taxes</span>
-    <span class="toggle-delta" id="toggle-delta">+$5.4M new revenue</span>
+  {% assign proposals = site.data.proposed_taxes.proposals | where: "jurisdiction", "vacaville" %}
+  {% if proposals.size > 0 %}
+  <!-- PROPOSED TAXES: listed in _data/proposed_taxes.yml -->
+  <div class="proposal-bar">
+    <label for="proposal">Show</label>
+    <select id="proposal">
+      <option value="">FY 2023-24 actual results</option>
+      {% for proposal in proposals %}
+      <option value="{{ forloop.index0 }}">With {{ proposal.name | escape }} ({{ proposal.status | downcase }})</option>
+      {% endfor %}
+    </select>
+    <p
+      class="proposal-note"
+      id="proposal-note"
+      aria-live="polite"></p>
   </div>
+  {% endif %}
 
   <!-- SANKEY -->
   <div class="sankey-section">
@@ -662,28 +514,15 @@ permalink: /experiments/taxpayer-receipt
         Per-resident default = General Fund revenue / population.
       </div>
     </div>
-
-    <div class="vendor-callout" id="vendor-callout">
-      <div class="vendor-callout-title">On the $125 Sidewalk Vendor Fee</div>
-      <p>
-        The proposed vendor registration generates an estimated
-        <span class="figure">$0.4M</span> annually &mdash;
-        <span class="figure">0.3%</span> of the general fund.
-        Administrative costs of collection, enforcement, and compliance
-        often approach the revenue generated by fees this small.
-        <span class="punchline">
-          At $125 per vendor, this is less a revenue instrument than a barrier to entry.
-          A registration that exists to regulate, not to fund, should cost what it costs to process &mdash; not what the market will bear.
-        </span>
-      </p>
-    </div>
   </div>
 
   <!-- FOOTER -->
   <div class="page-footer">
     Data sources: {{ city.source.document }}, pages {{ city.source.pages.revenue }}, {{ city.source.pages.spending }} and {{ city.source.pages.population }}.<br>
     Pension and retiree health: City of Vacaville FY2024 Annual Comprehensive Financial Report (ACFR), liabilities on page 23 and contributions on pages 77 and 114.<br>
-    Proposed tax estimates are illustrative, based on figures discussed at the March 24, 2026 board meeting.<br>
+    {% for proposal in proposals %}
+    {{ proposal.name | escape }} ({{ proposal.status | downcase }}): <a href="{{ proposal.source.url }}">{{ proposal.source.document | escape }}</a>, revenue on page {{ proposal.source.pages.revenue }} and spending on page {{ proposal.source.pages.spending }}.<br>
+    {% endfor %}
     Built by <a href="https://opensolano.org">OpenSolano</a>. View source data and methodology on GitHub.
   </div>
 
@@ -708,11 +547,9 @@ permalink: /experiments/taxpayer-receipt
 
   var PAID_BACK = { name: 'Overhead paid by other city funds', value: 0, color: '#7a7263' };
 
-  var PROPOSED_NEW = [
-    { name: 'Sales Tax Increase', value: 3.2, color: '#c4710a' },
-    { name: 'Hotel Occupancy Tax Increase', value: 1.8, color: '#d4890e' },
-    { name: 'Sidewalk Vendor Fee', value: 0.4, color: '#e8a030' },
-  ];
+  // Published proposals, from _data/proposed_taxes.yml
+  var PROPOSALS = {{ proposals | jsonify }};
+  var AMBER = '#c4710a';
 
   // Internal Cost Allocation is printed as negative spending: it is money coming in.
   var EXPENDITURES = [
@@ -728,7 +565,6 @@ permalink: /experiments/taxpayer-receipt
   }
 
   var CURRENT_TOTAL_REV = CURRENT_REVENUES.reduce(function(s, r) { return s + r.value; }, 0);
-  var PROPOSED_TOTAL_NEW = PROPOSED_NEW.reduce(function(s, r) { return s + r.value; }, 0);
 
   // Spending was higher than revenue, so the chart shows the difference as a source.
   var ABOVE_REVENUE = {
@@ -738,39 +574,23 @@ permalink: /experiments/taxpayer-receipt
   };
 
   // =========================================================
-  // TOGGLE STATE
+  // PROPOSED TAXES
   // =========================================================
-  var proposed = false;
-  var toggle = document.getElementById('toggle-proposed');
-  var labelCurrent = document.getElementById('label-current');
-  var labelProposed = document.getElementById('label-proposed');
-  var toggleDelta = document.getElementById('toggle-delta');
-  var vendorCallout = document.getElementById('vendor-callout');
+  var proposal = null;
+  var picker = document.getElementById('proposal');
 
-  toggle.addEventListener('change', function() {
-    proposed = this.checked;
-    labelCurrent.classList.toggle('active', !proposed);
-    labelProposed.classList.toggle('active', proposed);
-    toggleDelta.classList.toggle('visible', proposed);
-    vendorCallout.classList.toggle('visible', proposed);
-
-    // Update stats
-    updateStats();
+  if (picker) picker.addEventListener('change', function() {
+    proposal = this.value === '' ? null : PROPOSALS[this.value];
+    document.getElementById('proposal-note').textContent = proposal
+      ? proposal.name + ' would raise $' + (proposalTotal() / 1e6).toFixed(1) + 'M a year, or ' +
+        formatDollars(proposalTotal() / POPULATION) + ' per resident. Visitors and businesses may pay part of it.'
+      : '';
     renderSankey();
     renderReceipt();
   });
 
-  function updateStats() {
-    var totalRev = CURRENT_TOTAL_REV + (proposed ? PROPOSED_TOTAL_NEW : 0);
-    var perCapita = Math.round(totalRev * 1000000 / POPULATION);
-
-    document.getElementById('stat-revenue').innerHTML =
-      '$' + totalRev.toFixed(1) + 'M' +
-      '<span class="stat-delta ' + (proposed ? 'visible' : '') + '" id="delta-revenue">+$' + PROPOSED_TOTAL_NEW.toFixed(1) + 'M</span>';
-
-    document.getElementById('stat-percapita').innerHTML =
-      '$' + perCapita.toLocaleString() +
-      '<span class="stat-delta ' + (proposed ? 'visible' : '') + '" id="delta-percapita">+$' + Math.round(PROPOSED_TOTAL_NEW * 1000000 / POPULATION) + '</span>';
+  function proposalTotal() {
+    return proposal.revenues.reduce(function(s, r) { return s + r.amount; }, 0);
   }
 
   // =========================================================
@@ -801,23 +621,26 @@ permalink: /experiments/taxpayer-receipt
     });
 
     // Proposed revenues
-    if (proposed) {
-      PROPOSED_NEW.forEach(function(r) {
-        var i = addNode(r.name, 'proposed', r.color);
-        links.push({ source: i, target: gfIdx, value: r.value, color: r.color, type: 'proposed' });
+    if (proposal) {
+      proposal.revenues.forEach(function(r) {
+        var i = addNode(r.name + ' (proposed)', 'proposed', AMBER);
+        links.push({ source: i, target: gfIdx, value: r.amount / 1e6, color: AMBER, type: 'proposed' });
       });
     }
 
     // Expenditures
     EXPENDITURES.forEach(function(e) {
       var i = addNode(e.name, 'expenditure', e.color);
-      var expValue = e.value;
-      // If proposed, distribute new revenue proportionally across expenditures
-      if (proposed) {
-        expValue += PROPOSED_TOTAL_NEW * (e.value / EXPENDITURES.reduce(function(s, x) { return s + x.value; }, 0));
-      }
-      links.push({ source: gfIdx, target: i, value: expValue, color: e.color, type: 'current' });
+      links.push({ source: gfIdx, target: i, value: e.value, color: e.color, type: 'current' });
     });
+
+    // Proposed spending joins the department it names, or gets its own line
+    if (proposal) {
+      proposal.spending.forEach(function(e) {
+        var i = e.name in nodeMap ? nodeMap[e.name] : addNode(e.name + ' (proposed)', 'proposed-spending', AMBER);
+        links.push({ source: gfIdx, target: i, value: e.amount / 1e6, color: AMBER, type: 'proposed' });
+      });
+    }
 
     return { nodes: nodes, links: links };
   }
@@ -920,7 +743,7 @@ permalink: /experiments/taxpayer-receipt
       })
       .attr('font-weight', function(d) { return d.type === 'hub' ? 600 : 500; })
       .attr('fill', function(d) {
-        if (d.type === 'proposed') return '#c4710a';
+        if (d.type === 'proposed') return '#8a4b00';
         return '#1a1a1a';
       })
       .text(function(d) {
@@ -953,11 +776,6 @@ permalink: /experiments/taxpayer-receipt
     var contribution = parseAmount(input.value);
     var body = document.getElementById('receipt-body');
 
-    var totalRev = CURRENT_TOTAL_REV;
-    var totalRevProposed = CURRENT_TOTAL_REV + PROPOSED_TOTAL_NEW;
-    var share = contribution / (totalRev * 1000000);
-    var shareProposed = contribution / (totalRevProposed * 1000000);
-
     var totalExpM = EXPENDITURES.reduce(function(s, x) { return s + x.value; }, 0);
 
     var lines = [];
@@ -966,13 +784,9 @@ permalink: /experiments/taxpayer-receipt
     EXPENDITURES.forEach(function(e) {
       var pct = e.value / totalExpM;
       var amount = contribution * pct;
-      var amountProposed = (contribution + Math.round(PROPOSED_TOTAL_NEW * 1000000 / POPULATION)) * pct;
-      var delta = amountProposed - amount;
       lines.push({
         label: e.name,
-        amount: amount,
-        delta: delta,
-        type: 'normal'
+        amount: amount
       });
     });
 
@@ -982,36 +796,31 @@ permalink: /experiments/taxpayer-receipt
       html += '<div class="receipt-line">' +
         '<span class="receipt-line-label">' + line.label + '</span>' +
         '<span class="receipt-line-amount">' + formatDollars(line.amount) + '</span>' +
-        '<span class="receipt-line-delta ' + (proposed ? 'visible' : '') + '">' +
-          (line.delta > 0.005 ? '+' + formatDollars(line.delta) : '') +
-        '</span>' +
       '</div>';
     });
 
     html += '<hr class="receipt-divider">';
 
-    // Proposed new tax lines
-    PROPOSED_NEW.forEach(function(r) {
-      var perCapita = r.value * 1000000 / POPULATION;
-      html += '<div class="receipt-line new-tax ' + (proposed ? 'visible' : '') + '">' +
-        '<span class="receipt-line-label">' + r.name + '</span>' +
-        '<span class="receipt-line-amount">+' + formatDollars(perCapita) + '</span>' +
-        '<span class="receipt-line-delta"></span>' +
-      '</div>';
-    });
-
     // Total
-    var total = contribution;
-    if (proposed) {
-      total += Math.round(PROPOSED_TOTAL_NEW * 1000000 / POPULATION);
-    }
     html += '<div class="receipt-total">' +
-      '<span class="receipt-line-label">' + (proposed ? 'Total with proposed taxes' : 'Total') + '</span>' +
-      '<span class="receipt-line-amount">' + formatDollars(total) + '</span>' +
-      '<span class="receipt-line-delta ' + (proposed ? 'visible' : '') + '">' +
-        (proposed ? '+' + formatDollars(Math.round(PROPOSED_TOTAL_NEW * 1000000 / POPULATION)) : '') +
-      '</span>' +
+      '<span class="receipt-line-label">Total</span>' +
+      '<span class="receipt-line-amount">' + formatDollars(contribution) + '</span>' +
     '</div>';
+
+    // What the proposal would add, averaged over every resident
+    function proposalLines(title, list) {
+      html += '<div class="receipt-proposal">' + title + '</div>';
+      list.forEach(function(r) {
+        html += '<div class="receipt-line new-tax">' +
+          '<span class="receipt-line-label">' + r.name + '</span>' +
+          '<span class="receipt-line-amount">+' + formatDollars(r.amount / POPULATION) + '</span>' +
+        '</div>';
+      });
+    }
+    if (proposal) {
+      proposalLines('Proposed revenue, per resident', proposal.revenues);
+      proposalLines('What it would pay for, per resident', proposal.spending);
+    }
 
     body.innerHTML = html;
   }

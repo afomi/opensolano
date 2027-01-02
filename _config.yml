@@ -56,4 +56,5 @@ exclude:
   - scripts/test_datasets.rb
   - scripts/test_budget_flows.rb
   - scripts/test_budgets.rb
+  - scripts/test_proposed_taxes.rb
   - docs/PRODUCT.md

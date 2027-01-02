@@ -11,7 +11,7 @@
     "watch:css": "npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css --watch",
     "dev": "npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css && (npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css --watch & bundle exec jekyll serve --livereload)",
     "build": "npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css --minify && bundle exec jekyll build",
-    "test": "node --test 'test/**/*.test.js' && ruby scripts/test_datasets.rb && ruby scripts/test_budget_flows.rb && ruby scripts/test_budgets.rb && ruby scripts/test_feedback_page.rb"
+    "test": "node --test 'test/**/*.test.js' && ruby scripts/test_datasets.rb && ruby scripts/test_budget_flows.rb && ruby scripts/test_budgets.rb && ruby scripts/test_proposed_taxes.rb && ruby scripts/test_feedback_page.rb"
   },
   "repository": {
     "type": "git",

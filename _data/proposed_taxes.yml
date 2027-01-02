@@ -1,0 +1,30 @@
+# Proposed taxes and fees, and what they would pay for.
+# Shown as a choice on /experiments/taxpayer-receipt. With nothing listed, the choice is hidden.
+#
+# List a proposal only with a published document behind it, such as a staff report or ballot text.
+# Amounts are whole dollars for one year, as printed there. Spending must add up to revenue:
+# when the document leaves part of it open, add a line named "Not yet decided".
+# A spending line with the same name as a department in budgets.yml is added to that department.
+# Run `ruby scripts/test_proposed_taxes.rb` after every change.
+#
+# proposals:
+#   - slug: short-name
+#     jurisdiction: vacaville        # a city in _data/budgets.yml
+#     name: Name of the proposal
+#     status: Proposed               # Proposed, On the ballot, Approved or Rejected
+#     status_date: "YYYY-MM-DD"
+#     source:
+#       document: "Title and date of the document"
+#       url: "https://..."
+#       retrieved: "YYYY-MM-DD"
+#       pages:
+#         revenue: 1
+#         spending: 2
+#     revenues:
+#       - name: Name of the tax or fee
+#         amount: 0
+#     spending:
+#       - name: Police Department
+#         amount: 0
+
+proposals: []
