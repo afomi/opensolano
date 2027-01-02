@@ -35,6 +35,17 @@
     - name: "Solano County: June 2026 Supplemental Budget"
       url: https://content.solanocounty.gov/sites/default/files/2026-06/FY2026-27_Supplemental_Budget.pdf
 
+- id: vallejo-budget-flow
+  title: "Vallejo budget flow"
+  description: "Where Vallejo's General Fund comes from and where it goes, including Measure P."
+  page: /experiments/budget-flow-vallejo
+  file: _data/budget_flows.yml
+  covers: "FY 2026-27 Adopted Budget"
+  last_updated: 2027-01-01
+  sources:
+    - name: "City of Vallejo: budget"
+      url: https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget
+
 - id: vacaville-budget-flow
   title: "Vacaville budget flow"
   description: "Vacaville's money in three views: the General Fund, all funds, and audited actuals."

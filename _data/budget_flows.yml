@@ -822,3 +822,265 @@ jurisdictions:
           the General Fund, library, roads, capital outlay and
           public facilities fees. $187,174,832 recommended, less
           $3,656,949 in the supplemental.
+
+  - slug: vallejo
+    name: City of Vallejo
+    fund: General Fund (including Measure P)
+    fiscal_year: FY2026-27
+    population: 123287
+    hub_label: General Fund
+    total_official: 156267794
+    source:
+      title: City of Vallejo FY 2026-2027 Adopted Budget
+      publisher: City of Vallejo Finance Department
+      url: https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget
+      document_url: https://www.cityofvallejo.net/common/pages/GetFile.ashx?key=roFGARd%2f
+      pages: >-
+        General Fund Budget Summary (p. 60); Total Revenue and Five Year
+        Revenue Forecast (pp. 68-70); Measure P (pp. 78-80); Expenditure by
+        Department (p. 85); Administration Summary (p. 86); Citywide (p. 144);
+        City Statistics (p. 24, population). Resolution 26-115 (pp. 285-287).
+      basis: FY 2026-2027 Adopted Budget column; adopted June 23, 2026
+      retrieved: "2027-01-01"
+      notes: >-
+        Revenue lines add up to the printed $157,090,484 and spending lines to
+        the printed $156,267,794, both including Measure P. The two sides meet
+        at $162,359,544 once reserves drawn ($5,269,060) and Measure P money
+        kept for later ($6,091,750) are counted.
+
+    groups:
+      - key: taxes
+        label: Taxes
+        side: revenue
+      - key: program
+        label: Program revenue
+        side: revenue
+      - key: other-revenue
+        label: Other revenue
+        side: revenue
+      - key: transfers-reserves
+        label: Transfers & reserves
+        side: revenue
+        neutral: true
+      - key: public-safety
+        label: Public safety
+        side: spending
+      - key: administration
+        label: Administration
+        side: spending
+      - key: public-works
+        label: Public works
+        side: spending
+        direct: true
+      - key: citywide
+        label: Citywide costs
+        side: spending
+        direct: true
+      - key: measure-p
+        label: Measure P programs
+        side: spending
+      - key: kept
+        label: Kept for later
+        side: spending
+        neutral: true
+        direct: true
+
+    flows:
+      # ---- Revenue (pp. 68-70)
+      - name: Measure B/V sales tax
+        amount: 20474000
+        group: taxes
+      - name: Sales tax
+        amount: 18153870
+        group: taxes
+      - name: Measure P sales tax
+        amount: 17915000
+        group: taxes
+        note: >-
+          Voters approved this 0.875% sales tax in November 2022 (p.
+          78).
+      - name: Property tax
+        amount: 27855058
+        group: taxes
+      - name: Property tax in lieu of VLF
+        amount: 15092736
+        group: taxes
+      - name: Utility users tax
+        amount: 15499949
+        group: taxes
+      - name: Franchise tax
+        amount: 8154572
+        group: taxes
+      - name: Property transfer tax
+        amount: 2473091
+        group: taxes
+      - name: Business license tax
+        amount: 1834151
+        group: taxes
+      - name: Cannabis tax (Measure C)
+        amount: 1600000
+        group: taxes
+      - name: Hotel tax (transient occupancy)
+        amount: 1490000
+        group: taxes
+      - name: Real property excise tax
+        amount: 225000
+        group: taxes
+
+      - name: Fire program revenue
+        amount: 8867351
+        group: program
+        note: >-
+          Mare Island allocation, ambulance savings, a federal
+          staffing grant, plan review and inspection fees.
+      - name: Police program revenue
+        amount: 2575013
+        group: program
+      - name: Public Works program revenue
+        amount: 2185169
+        group: program
+      - name: Tourism improvement district
+        amount: 335000
+        group: program
+
+      - name: Water rights
+        amount: 1776053
+        group: other-revenue
+      - name: Rentals
+        amount: 1203025
+        group: other-revenue
+      - name: Investment income
+        amount: 1000000
+        group: other-revenue
+      - name: Discovery Kingdom / park fee
+        amount: 745370
+        group: other-revenue
+      - name: Measure P investment income
+        amount: 500000
+        group: other-revenue
+      - name: Other miscellaneous
+        amount: 268624
+        group: other-revenue
+      - name: Motor vehicle fees
+        amount: 160961
+        group: other-revenue
+
+      # ---- Transfers in (p. 69) and reserves (p. 60)
+      - name: Drawn from reserves
+        amount: 5269060
+        group: transfers-reserves
+        note: >-
+          Printed as "Use of Surplus" (p. 60).
+      - name: Transfer of Measure P investment income
+        amount: 3012939
+        group: transfers-reserves
+        note: >-
+          Also counted as a Measure P use, because it moves within
+          the General Fund.
+      - name: Transfer for Sheriff contract
+        amount: 1933000
+        group: transfers-reserves
+      - name: Transfers from other funds
+        amount: 565383
+        group: transfers-reserves
+      - name: Transfer for event coordination
+        amount: 500000
+        group: transfers-reserves
+      - name: Redevelopment loan repayment
+        amount: 484840
+        group: transfers-reserves
+      - name: Closed capital projects
+        amount: 210329
+        group: transfers-reserves
+
+      # ---- Spending by department (pp. 85-86)
+      - name: Police
+        amount: 59996169
+        group: public-safety
+      - name: Fire
+        amount: 40615499
+        group: public-safety
+
+      - name: City Manager
+        amount: 7467989
+        group: administration
+      - name: Finance
+        amount: 3915306
+        group: administration
+      - name: City Attorney
+        amount: 3115252
+        group: administration
+      - name: Human Resources
+        amount: 2933461
+        group: administration
+      - name: Economic Development
+        amount: 2433153
+        group: administration
+      - name: Information Technology
+        amount: 2041844
+        group: administration
+      - name: City Clerk
+        amount: 855230
+        group: administration
+      - name: Mayor and Council
+        amount: 370719
+        group: administration
+      - name: Boards and commissions
+        amount: 70385
+        group: administration
+
+      - name: Public Works
+        amount: 11763703
+        group: public-works
+        note: >-
+          After $5.8 million recovered from other funds (p. 140).
+
+      - name: Citywide costs
+        amount: 8365834
+        group: citywide
+        note: >-
+          Debt, leave payouts, council priorities and transfers,
+          after $7.5 million of expected savings from vacant and
+          reduced positions (p. 144).
+
+      # ---- Measure P by council category (pp. 79-80)
+      - name: Fire protection
+        amount: 3945711
+        group: measure-p
+      - name: Clean, safe public spaces
+        amount: 3562939
+        group: measure-p
+        note: >-
+          Includes $3,012,939 transferred to the rest of the General
+          Fund.
+      - name: Crime prevention
+        amount: 1802500
+        group: measure-p
+        note: >-
+          $3,502,500 of new items, less $1,700,000 taken back from the
+          Sheriff contract budget.
+      - name: Streets, roads and sidewalks
+        amount: 1000000
+        group: measure-p
+      - name: Youth priorities
+        amount: 634500
+        group: measure-p
+      - name: Illegal dumping
+        amount: 500000
+        group: measure-p
+      - name: Blight
+        amount: 350000
+        group: measure-p
+      - name: Emergency medical response
+        amount: 322600
+        group: measure-p
+      - name: Homelessness
+        amount: 205000
+        group: measure-p
+
+      - name: Measure P kept for later years
+        amount: 6091750
+        group: kept
+        note: >-
+          This year's Measure P revenue of $18,415,000 less
+          $12,323,250 budgeted, as printed on p. 80.

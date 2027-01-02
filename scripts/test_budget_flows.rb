@@ -9,7 +9,8 @@ errors << "no budget flows listed" if flows.empty?
 
 # Spending lines that add up to the official total, where the entry has one.
 spending_total = {
-  "solano-county" => ->(_line) { true }
+  "solano-county" => ->(_line) { true },
+  "vallejo" => ->(line) { line["group"] != "kept" }
 }
 (spending_total.keys - flows.map { |j| j["slug"] }).each { |slug| errors << "#{slug}: entry is missing" }
 

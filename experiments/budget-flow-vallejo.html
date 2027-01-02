@@ -1,0 +1,156 @@
+---
+layout: default
+title: "Budget Flow: Vallejo General Fund FY2026-27"
+description: "Where Vallejo's $156.3 million General Fund comes from and where it goes, from the city's adopted FY2026-27 budget, including Measure P."
+permalink: /experiments/budget-flow-vallejo
+---
+
+<!-- Vallejo lens of the budget-flow series.
+     Data and page references: _data/budget_flows.yml, slug vallejo. -->
+{% include budget-flow-page-styles.html %}
+
+<main
+  class="page">
+  <div
+    class="inner">
+
+    <div
+      class="eyebrow">
+      OpenSolano / Experiments
+    </div>
+    <h1>Where Vallejo's Money Flows</h1>
+    <p
+      class="sub">
+      Vallejo's General Fund for FY2026-27, from each tax and fee to the departments it pays for.
+      The City Council adopted this budget on June 23, 2026.
+    </p>
+
+    {% include budget-flow-lens-nav.html active="vallejo" %}
+
+    <div
+      class="stats">
+      <div
+        class="stat">
+        <div
+          class="k">General Fund spending</div>
+        <div
+          class="v">$156.3M</div>
+        <div
+          class="n">Adopted FY2026-27, including Measure P</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Revenue</div>
+        <div
+          class="v">$157.1M</div>
+        <div
+          class="n">$138.7M + $18.4M from Measure P</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Drawn from reserves</div>
+        <div
+          class="v">$5.3M</div>
+        <div
+          class="n">Covers spending outside Measure P</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Public safety share</div>
+        <div
+          class="v">64.4%</div>
+        <div
+          class="n">Police + Fire, $100.6M</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Per resident</div>
+        <div
+          class="v">$1,268</div>
+        <div
+          class="n">Spending &divide; 123,287 population</div>
+      </div>
+    </div>
+
+    <div
+      class="card">
+      {% include budget-flow-sankey.html jurisdiction="vallejo" %}
+    </div>
+
+    <div
+      class="prose">
+      <h2>How to read this</h2>
+      <p>
+        Money flows left to right: where it comes from, the General Fund in the middle, and where it goes.
+        Wider ribbons mean more dollars.
+        The table under the diagram lists every line.
+      </p>
+      <p>
+        Three sales taxes together bring in $56.5 million: the city's share of the regular sales tax, Measure B/V and Measure P.
+        Property taxes bring in $42.9 million.
+        Police and Fire account for $100.6 million of spending, before any Measure P programs.
+      </p>
+
+      <h2>How Measure P is counted</h2>
+      <p>
+        Measure P is a 0.875% sales tax that voters approved in November 2022.
+        The city tracks it separately inside the General Fund, and we include it on both sides.
+      </p>
+      <ul>
+        <li>
+          Measure P brings in $18.4 million this year, including $0.5 million of investment income.
+        </li>
+        <li>
+          The budget uses $12.3 million of it, shown by the council's nine priorities.
+        </li>
+        <li>
+          The other $6.1 million stays in the Measure P balance for later years.
+        </li>
+        <li>
+          Outside Measure P, spending is $5.3 million more than revenue, and the city covers that from reserves.
+        </li>
+      </ul>
+
+      <h2>Methodology &amp; sources</h2>
+      <p>
+        All figures come from the <strong>City of Vallejo FY 2026-2027 Adopted Budget</strong>
+        (<a href="https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget">budget page</a>,
+        <a href="https://www.cityofvallejo.net/common/pages/GetFile.ashx?key=roFGARd%2f">84 MB PDF</a>):
+        the General Fund summary (p. 60), revenue (pp. 68-70), Measure P (pp. 78-80), spending by department (pp. 85-86) and citywide costs (p. 144).
+      </p>
+      <p>
+        The two sides match to the dollar:
+        $157,090,484 revenue + $5,269,060 from reserves = $162,359,544 = $156,267,794 spending + $6,091,750 of Measure P kept for later.
+      </p>
+      <ul>
+        <li>
+          <strong>One transfer appears twice.</strong>
+          The city moves $3.0 million of Measure P investment income to the rest of the General Fund.
+          It counts as a Measure P use and as General Fund revenue, so it's in both totals.
+        </li>
+        <li>
+          <strong>Citywide costs are a net figure.</strong>
+          They include $7.5 million of expected savings from vacant and reduced positions.
+        </li>
+        <li>
+          <strong>General Fund only.</strong>
+          Water, housing, capital projects and other funds are separate.
+          The citywide budget is $356.0 million (p. 53).
+        </li>
+      </ul>
+    </div>
+
+    <div
+      class="footnote">
+      This is the adopted budget, so actual spending will differ.
+      The data lives in
+      <a href="https://github.com/afomi/opensolano">the site repository</a> (<code>_data/budget_flows.yml</code>).
+      Questions or corrections: <a href="mailto:ryan@civic.studio">ryan@civic.studio</a>.
+    </div>
+
+  </div>
+</main>
