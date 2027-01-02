@@ -1,0 +1,106 @@
+{% comment %}
+  Page styles for the county and Vallejo budget-flow pages.
+{% endcomment %}
+<style>
+  .page {
+    --surface: #fcfcfb;
+    --plane: #f9f9f7;
+    --ink: #0b0b0b;
+    --ink-2: #52514e;
+    --muted: #898781;
+    --hairline: #e1e0d9;
+    --accent: #0f766e;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--plane);
+    color: var(--ink);
+    padding: 7rem 1rem 4rem;
+  }
+  .page .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .page .eyebrow {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .page h1 {
+    font-size: 2rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.35rem;
+  }
+  .page .sub {
+    color: var(--ink-2);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.55;
+  }
+  .page .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .page .stat {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .page .stat .k {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .page .stat .v {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .page .stat .n {
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    margin-top: 0.25rem;
+    line-height: 1.4;
+  }
+  .page .card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .page .prose {
+    max-width: 65ch;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .page .prose h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 2rem 0 0.6rem;
+  }
+  .page .prose p {
+    margin: 0 0 0.9rem;
+  }
+  .page .prose ul {
+    margin: 0 0 0.9rem 1.2rem;
+  }
+  .page .prose li {
+    margin-bottom: 0.35rem;
+  }
+  .page .prose a {
+    color: var(--accent);
+  }
+  .page .footnote {
+    font-size: 0.82rem;
+    color: var(--ink-2);
+    border-top: 1px solid var(--hairline);
+    padding-top: 1rem;
+    margin-top: 2rem;
+    max-width: 75ch;
+    line-height: 1.6;
+  }
+</style>

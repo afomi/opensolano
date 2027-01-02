@@ -336,7 +336,7 @@
         var extra = '';
         if (d.agg) extra = '<br><span class="bfs-tip-sub">' + d.agg.join('<br>') + '</span>';
         if (d.note) extra += '<br><span class="bfs-tip-sub">' + d.note + '</span>';
-        if (d.derived) extra += '<br><span class="bfs-tip-sub">Derived balancing figure — see methodology</span>';
+        if (d.derived) extra += '<br><span class="bfs-tip-sub">Worked out from published figures. See methodology.</span>';
         showTip(event, '<strong>' + d.name + '</strong><br>' +
           fmtExact(d.exact) + ' &middot; ' + (100 * d.exact / graph.gross).toFixed(1) + '% of flow' + extra);
       })

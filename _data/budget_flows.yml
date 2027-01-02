@@ -606,12 +606,12 @@ jurisdictions:
           enterprise-fund results, not spendable General Fund cash.
 
   # ==========================================================================
-  # Solano County — governmental funds, FY2026-27 Recommended Budget.
-  # Built entirely from the standardized State Controller summary schedules;
-  # every figure is printed, nothing derived, and the two sides reconcile to
-  # the dollar: sources $201,366,460 fund balance + $20,621,141 released
-  # reserves + $1,489,272,674 revenues = $1,711,260,275 = uses
-  # $1,524,085,443 by function + $187,174,832 contingencies.
+  # Solano County — governmental funds, FY2026-27 Recommended Budget plus the
+  # June 2026 Supplemental Budget. Lines the supplemental changes are marked
+  # derived: the printed Schedule 7 figure plus that function's department
+  # changes. The two sides match: $202,316,669 fund balance + $20,621,141
+  # released reserves + $1,520,264,777 revenues = $1,743,202,587 =
+  # $1,559,684,704 by function + $183,517,883 contingencies.
   # Excludes internal service funds ($106.5M, would double-count charges),
   # enterprise funds ($2.9M), and special districts ($0.3M) — Schedule 1's
   # "Other Funds".
@@ -626,22 +626,31 @@ jurisdictions:
     fiscal_year: FY2026-27
     population: 452050
     hub_label: Governmental Funds
-    total_official: 1711260275
+    total_official: 1743202587
     source:
-      title: County of Solano FY2026/27 Recommended Budget
+      title: County of Solano FY2026/27 Recommended Budget and Supplemental Budget
       publisher: Solano County Administrator's Office
       url: https://www.solanocounty.gov/government/county-administrators-office/financial-documents/budget-documents
       pages: >-
         Summary Budget Schedules, section E — Schedule 1 (All Funds Summary,
         E-1); Schedule 5 (Additional Financing Sources by Source, E-9);
-        Schedule 7 (Financing Uses by Function, E-49ff). Population from the
+        Schedule 7 (Financing Uses by Function, E-50 and E-51); Schedule 8
+        (which function each department belongs to, E-54 to E-59). Supplemental
+        Budget, Attachment A (p. 1), Attachment A-1 (changes by department)
+        and Attachment B (explanations, pp. 1-6). Population from the
         Statistical Profile (DOF January 1, 2026 estimate).
-      basis: FY2026/27 Recommended Budget (not yet adopted)
-      retrieved: "2026-07-22"
+      supplemental_url: https://content.solanocounty.gov/sites/default/files/2026-06/FY2026-27_Supplemental_Budget.pdf
+      basis: >-
+        FY2026/27 Recommended Budget plus the June 2026 Supplemental Budget.
+        No adopted budget document was posted as of 2027-01-01.
+      retrieved: "2027-01-01"
       notes: >-
-        Governmental funds only. Schedule 1 all-funds total including
-        internal service, enterprise, and special district funds is
-        $1,821,001,036.
+        Governmental funds only. The Recommended Budget's Schedule 1 all-funds
+        total, including internal service, enterprise, and special district
+        funds, is $1,821,001,036. The supplemental adds $31,942,312 to
+        governmental funds: $35,599,261 of appropriations less $3,656,949 of
+        contingencies, paid for by $30,992,103 of revenue and $950,209 of fund
+        balance.
 
     groups:
       - key: sources
@@ -708,9 +717,13 @@ jurisdictions:
         group: sources
         note: Property tax is the dominant local tax for the county.
       - name: Fund balance available
-        amount: 201366460
+        amount: 202316669
         group: sources
-        note: Estimated fund balance available June 30, 2026 (Schedule 1).
+        derived: true
+        note: >-
+          Estimated fund balance available June 30, 2026 (Schedule
+          1). $201,366,460 recommended, plus $950,209 in the
+          supplemental.
       - name: Charges for services
         amount: 148531040
         group: sources
@@ -731,41 +744,69 @@ jurisdictions:
         amount: 4733920
         group: sources
 
-      # ---- Uses by function (Schedule 7) + contingencies
+      - name: Revenue added in June 2026
+        amount: 30992103
+        group: sources
+        note: >-
+          The Supplemental Budget's added revenue, as printed in Attachment
+          A-1. Most is state and federal money for building projects carried
+          over from last year.
+
+      # ---- Uses by function (Schedule 7) + contingencies, plus the
+      # ---- supplemental's changes assigned by Schedule 8 function
       - name: General government
-        amount: 391999537
+        amount: 423942927
         group: general-government
+        derived: true
         note: >-
-          Inflated by interfund transfers (~15% of the budget flows out of
-          the General Fund to other county funds through this function) plus
-          countywide administration, assessor, elections, and IT.
+          Includes transfers from the General Fund to other county
+          funds, plus countywide administration, assessor,
+          elections, IT and building projects. $391,999,537
+          recommended, plus $31,943,390 in the supplemental, nearly
+          all for building projects.
       - name: Public protection
-        amount: 387173380
+        amount: 387026399
         group: public-protection
+        derived: true
         note: >-
-          Sheriff, jails, probation, district attorney, public defender,
-          courts support, fire districts — the largest true program area at
-          22.6% of the budget.
+          Sheriff, jails, probation, district attorney, public
+          defender, courts support and fire districts. $387,173,380
+          recommended, less $146,981 in the supplemental.
       - name: Health & sanitation
-        amount: 370420934
+        amount: 372359743
         group: health
+        derived: true
         note: >-
-          Health & Social Services — behavioral health, public health,
-          family health services; heavily state/federal funded.
+          Health & Social Services — behavioral health, public
+          health, family health services; heavily state/federal
+          funded. $370,420,934 recommended, plus $1,938,809 in the
+          supplemental.
       - name: Public assistance
-        amount: 279280378
+        amount: 279412676
         group: public-assistance
+        derived: true
         note: >-
-          CalWORKs, CalFresh administration, foster care, In-Home Supportive
-          Services, general assistance — the safety-net function.
+          CalWORKs, CalFresh administration, foster care, In-Home
+          Supportive Services, general assistance — the safety-net
+          function. $279,280,378 recommended, plus $132,298 in the
+          supplemental.
       - name: Education
-        amount: 43246237
+        amount: 44832444
         group: education
-        note: County library system (dedicated sales tax) and cooperative extension.
+        derived: true
+        note: >-
+          County library system (dedicated sales tax) and
+          cooperative extension. $43,246,237 recommended, plus
+          $1,586,207 in the supplemental, mostly a library roof and
+          garden in Fairfield.
       - name: Public ways & facilities
-        amount: 39047762
+        amount: 39193300
         group: public-ways
-        note: Roads, bridges, and public works in the unincorporated county.
+        derived: true
+        note: >-
+          Roads, bridges, and public works in the unincorporated
+          county. $39,047,762 recommended, plus $145,538 in the
+          supplemental.
       - name: Debt service
         amount: 9876877
         group: debt
@@ -773,9 +814,11 @@ jurisdictions:
         amount: 3040338
         group: rec-cultural
       - name: Contingencies & reserve additions
-        amount: 187174832
+        amount: 183517883
         group: contingencies
+        derived: true
         note: >-
-          Appropriations for contingencies across funds — General Fund
-          $14.0M, capital outlay $20.0M, library $27.2M, roads $15.5M, ARPA,
-          and dozens of special funds (Schedule 7).
+          Appropriations for contingencies across funds, including
+          the General Fund, library, roads, capital outlay and
+          public facilities fees. $187,174,832 recommended, less
+          $3,656,949 in the supplemental.
