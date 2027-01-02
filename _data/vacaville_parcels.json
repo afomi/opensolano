@@ -5,13 +5,14 @@
       "slug": "main-st-suite-d-0130098060",
       "address": "Main St, Suite D",
       "city": "Vacaville",
-      "lat": 38.356482,
-      "lng": -121.987890,
-      "description": "Vacant suite in downtown Vacaville. Previously a real estate office.",
+      "lat": 38.356933,
+      "lng": -121.989036,
+      "description": "Vacant suite in downtown Vacaville, about 0.05 acres within the 0.22-acre parcel at 331 Main Street. Previously a real estate office.",
       "acres": 0.05,
       "zoning": "Commercial",
       "type": "vacant",
       "apn": "0130098060",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130098060",
       "images": []
     },
     {
@@ -25,6 +26,7 @@
       "zoning": "Commercial",
       "type": "vacant",
       "apn": "0130102020",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130102020",
       "images": []
     },
     {
@@ -38,6 +40,7 @@
       "zoning": "Commercial",
       "type": "vacant",
       "apn": "0130185200",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130185200",
       "images": []
     },
     {
@@ -51,6 +54,7 @@
       "zoning": "Commercial",
       "type": "land",
       "apn": "0130185160",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130185160",
       "images": []
     },
     {
@@ -64,6 +68,7 @@
       "zoning": "Commercial",
       "type": "vacant",
       "apn": "0130182050",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130182050",
       "images": []
     },
     {
@@ -77,6 +82,7 @@
       "zoning": "Commercial",
       "type": "land",
       "apn": "0130182060",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130182060",
       "images": []
     },
     {
@@ -90,6 +96,7 @@
       "zoning": "Commercial",
       "type": "land",
       "apn": "0130182170",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130182170",
       "images": []
     },
     {
@@ -103,6 +110,7 @@
       "zoning": "Commercial",
       "type": "vacant",
       "apn": "0130181110",
+      "universal_parcel_id": "urn:reso:upi:2.0:US:06095:0130181110",
       "images": []
     }
   ]

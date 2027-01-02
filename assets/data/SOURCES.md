@@ -8,6 +8,7 @@ origin. See the project's data-provenance goal in `DESIGN.md` / `PLAN.md`.
 | File | Source | Retrieved | Notes |
 |---|---|---|---|
 | `checkbook_data_2026-04-08.csv` | City of Vacaville open-spending portal — <https://cityofvacaville-ca.spending.socrata.com/> | 2026-04-08 | Socrata-hosted checkbook of vendor payments by fund. |
+| `geojson/vacaville-parcels-active.geojson` | Solano County parcel shapefile (`Parcels.shp`, kept locally in `tmp/Parcels/`) | File dated 2025-01-23 | Boundaries and county attributes for 6 of the 8 parcels in `_data/vacaville_parcels.json`, matched on `APN`. The other two, 0130098060 and 0130102020, show a pin. |
 | `govai-coalition-members.csv` / `.json` | GovAI Coalition member roster | — | Coalition membership list. |
 
 ## checkbook_data_2026-04-08.csv
