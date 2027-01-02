@@ -319,7 +319,7 @@ Most are buried in the ACFR (the comprehensive annual financial report) that eve
 The work is surfacing them in a form residents can read, and tracking them over time so trajectories are visible.
 
 That's the direction OpenSolano is heading.
-If you want to help — or if you want to argue with any of the framing above — [get in touch](mailto:ryan@civic.studio) or join the next [meetup](/meetup/).
+If you want to help — or if you want to argue with any of the framing above — [get in touch](mailto:ryan@civic.studio).
 
 ## Further reading and caveats
 

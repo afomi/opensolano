@@ -50,7 +50,7 @@ Photos make the parcels real and help residents picture what could be there.
 
 No special skills required -- just a phone, comfortable shoes, and curiosity about your city.
 
-**Interested?** Email [ryan@civic.studio](mailto:ryan@civic.studio?subject=Parcel%20Photographer%20Volunteer) or come to a [meetup](/meetup/).
+**Interested?** Email [ryan@civic.studio](mailto:ryan@civic.studio?subject=Parcel%20Photographer%20Volunteer).
 
 ## What else we need
 

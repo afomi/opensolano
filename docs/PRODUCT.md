@@ -30,7 +30,6 @@ Transparency is the means; people taking part in local government is the goal.
 - https://opensolano.org
 - X: https://x.com/opensolano
 - Email: ryan@civic.studio
-- Meetups: on Commons, https://commons.app
 - Worth adding: a newsletter, and local community calendars
 
 ## What to measure

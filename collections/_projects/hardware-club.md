@@ -39,4 +39,4 @@ There are people here who build things -- they just don't know each other yet.
 
 ## Interested?
 
-Email [ryan@civic.studio](mailto:ryan@civic.studio?subject=Hardware%20Club%20Interest) or come to a [meetup](/meetup/) and say you're interested.
+Email [ryan@civic.studio](mailto:ryan@civic.studio?subject=Hardware%20Club%20Interest) and say you're interested.
