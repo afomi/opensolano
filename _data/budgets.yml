@@ -82,7 +82,7 @@ cities:
       - source: Utility Users Tax
         amount: 12.8
         pct_of_general_fund: 8.4
-    source_url: "https://www.cityofvallejo.net/government/departments/finance"
+    source_url: "https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget"
     last_updated: "2026-03-12"
     notes: "Vallejo emerged from Chapter 9 bankruptcy in 2011. Budget reflects ongoing fiscal recovery and pension cost pressures."
 
