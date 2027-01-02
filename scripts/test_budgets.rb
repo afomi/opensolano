@@ -57,6 +57,11 @@ cities.each do |c|
     end
   end
 
+  # Computed totals must give the net change that the city's document prints.
+  if c["net_change"] && c["revenue_total"].to_i - c["spending_total"].to_i != c["net_change"]
+    errors << "#{name}: revenue minus spending does not match the printed net change"
+  end
+
   names = (c["expenditures"] || []).map { |l| l["name"] }
   safety = c["public_safety"] || []
   errors << "#{name}: public_safety must name its spending lines" if safety.empty? || (safety - names).any?

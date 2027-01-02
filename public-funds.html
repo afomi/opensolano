@@ -252,7 +252,7 @@ permalink: /public-funds/
       <p
         class="mt-2 max-w-prose text-fg-muted">
         Here is what each city's General Fund received and spent in {{ budgets.fiscal_year }}, the year that ended June 30, 2024.
-        These are actual results, and it is the latest year both cities' documents show them.
+        These are actual results, and it is the latest year all three cities' documents show them.
       </p>
       <p
         class="mt-2 max-w-prose text-fg-muted">
@@ -406,7 +406,7 @@ permalink: /public-funds/
         {% if side == "expenditures" %}Where the Money Goes{% else %}Where the Money Comes From{% endif %}
       </h3>
       <div
-        class="mt-6 grid gap-8 lg:grid-cols-2">
+        class="mt-6 grid gap-8 lg:grid-cols-3">
         {% for city in budgets.cities %}
         {% if side == "expenditures" %}
         {% assign total = city.spending_total %}
@@ -461,7 +461,7 @@ permalink: /public-funds/
         About These Figures
       </h3>
       <div
-        class="mt-4 grid gap-8 text-sm text-fg-muted lg:grid-cols-2">
+        class="mt-4 grid gap-8 text-sm text-fg-muted lg:grid-cols-3">
         {% for city in budgets.cities %}
         <div>
           <h4

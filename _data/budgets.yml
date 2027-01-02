@@ -1,12 +1,13 @@
 # General Fund comparison, shown on /public-funds/ and /experiments/taxpayer-receipt.
 #
-# Every amount is in exact dollars, as printed in the city's own document.
+# Every line is in exact dollars, as printed in the city's own document.
+# Totals are printed too, except where `net_change` shows how computed ones match the document.
 # Names are the city's own. `parts` lists the printed lines behind a grouped amount.
 # Pages are printed page numbers. `pdf_pages` says where that page sits in the PDF.
 # Percentages and per-resident figures are computed on the page, never typed here.
 # Run `ruby scripts/test_budgets.rb` after every change.
 #
-# FY 2023-24 is used because it is the latest year for which both documents
+# FY 2023-24 is used because it is the latest year for which all three documents
 # print what was actually received and spent. For FY 2024-25, Vallejo prints
 # audited results while Vacaville prints projected revenue and an adjusted budget.
 
@@ -15,6 +16,86 @@ basis: "Actual results"
 last_updated: "2027-01-01"
 
 cities:
+  - slug: fairfield
+    name: Fairfield
+    fiscal_year: "FY 2023-24"
+    basis: "Audited, from the Actual column"
+    includes: "Measure P sales tax"
+    population: 120764
+    # Revenue and transfers in, then spending and transfers out, without the lease entries
+    # described in the notes. The report prints the difference as the net change in fund balance.
+    revenue_total: 136226796
+    spending_total: 136234713
+    net_change: -7917
+    public_safety: [Police, Fire]
+    source:
+      document: "City of Fairfield Annual Comprehensive Financial Report, year ended June 30, 2024"
+      url: "https://www.fairfield.ca.gov/home/showpublisheddocument/12133/638714051453600000"
+      retrieved: "2027-01-01"
+      pages:
+        revenue: 29
+        spending: 29
+        population: 164
+      pdf_pages:
+        revenue: 48
+        spending: 48
+        population: 183
+      population_from: "California Department of Finance, 2024"
+    revenues:
+      - name: Property taxes
+        amount: 40303558
+      - name: Sales taxes
+        amount: 30849017
+      - name: Measure P
+        amount: 25376999
+      - name: Utility and franchise taxes
+        amount: 12801025
+      - name: Other taxes
+        amount: 6803933
+      - name: Charges for services
+        amount: 5713622
+      - name: Investments
+        amount: 4292808
+        parts:
+          Investment income: 2852432
+          Net increase in fair value of investments: 1440376
+      - name: Licenses, permits and fines
+        amount: 3864615
+      - name: Miscellaneous
+        amount: 2612957
+      - name: Transfers in
+        amount: 2383200
+      - name: Intergovernmental
+        amount: 1225062
+    expenditures:
+      - name: Police
+        amount: 54778631
+      - name: Fire
+        amount: 31207998
+      - name: Public works
+        amount: 19016224
+      - name: Administration
+        amount: 7970598
+      - name: Parks and recreation
+        amount: 7210383
+      - name: Transfers out
+        amount: 6355107
+      - name: Community development
+        amount: 5974141
+      - name: Non-departmental
+        amount: 1382593
+      - name: Finance
+        amount: 1382165
+      - name: Debt service
+        amount: 956873
+        parts:
+          Principal retirement: 915099
+          Interest: 41774
+    notes:
+      - "These totals add transfers between city funds to the report's revenue and spending, because the other two cities' totals include them."
+      - "They leave out $7.6 million that the report records on both sides for new leases and subscriptions, because it is not money received or paid that year."
+      - "Revenue minus spending matches the net change in fund balance printed in the report."
+
   - slug: vallejo
     name: Vallejo
     fiscal_year: "FY 2023-24"
@@ -82,7 +163,8 @@ cities:
         amount: 963299
     notes:
       - "The budget book lists Measure P spending on its own line, so the police and fire figures leave it out."
-      - "Revenue includes $8.3 million in one-time federal recovery money (ARPA)."
+      - "Both totals include $8.3 million in one-time federal recovery money (ARPA), received and spent the same year (page 60)."
+      - "Without Measure P, spending was $4.4 million above revenue (page 60)."
 
   - slug: vacaville
     name: Vacaville
@@ -170,8 +252,3 @@ cities:
     notes:
       - "Internal Cost Allocation is overhead that other city funds pay back, so it lowers the total."
       - "The city's audited report counts some items differently, and shows the General Fund balance falling by $2.5 million that year (Annual Comprehensive Financial Report, page 109)."
-
-# Cities whose figures are being checked against a published document.
-rechecking:
-  - name: Fairfield
-    url: "https://www.fairfield.ca.gov/government/city-departments/finance/financial-reports"
