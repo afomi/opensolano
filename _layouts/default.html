@@ -1,9 +1,13 @@
+{%- assign page_title = page.title | default: site.title -%}
+{%- if page.collection == "bodies" -%}
+  {%- assign page_title = page.name -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+    <title>{{ page_title }}</title>
     
     <!-- SEO Meta Tags -->
     <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
@@ -18,7 +22,7 @@
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+    <meta property="og:title" content="{{ page_title }}">
     <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
     <meta property="og:site_name" content="OpenSolano">
@@ -31,7 +35,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@opensolano">
     <meta name="twitter:creator" content="@opensolano">
-    <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
+    <meta name="twitter:title" content="{{ page_title }}">
     <meta name="twitter:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
     <meta name="twitter:image" content="{{ '/assets/images/logo2.png' | absolute_url }}">
     
@@ -162,21 +166,31 @@
     {% include gtm.html %}
   </head>
   <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-md focus:bg-bg focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-accent">
+      Skip to main content
+    </a>
 
-    <div class="bg-white">
+    <div class="bg-bg">
       <!-- Header -->
-      <header class="absolute inset-x-0 top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-gray-200">
+      <header class="absolute inset-x-0 top-0 z-50 border-b border-border bg-bg">
         <nav class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Global">
           <div class="flex lg:flex-1">
-            <a href="/" class="-m-1.5 p-1.5 flex items-center gap-2 focus:outline-none focus-visible:outline-none">
+            <a href="/" class="-m-1.5 p-1.5 flex items-center gap-2">
               <span class="sr-only">Open Solano</span>
               <img class="h-10 w-10 rounded-full" src="/assets/images/logo2.png" alt="Open Solano logo">
-              <span class="text-base font-semibold text-gray-900 hidden sm:inline">Open Solano</span>
+              <span class="text-base font-semibold text-fg hidden sm:inline">Open Solano</span>
             </a>
           </div>
           <div class="flex lg:hidden">
-            <button type="button"
-              class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 sideNavToggleButton">
+            <button
+              type="button"
+              id="sideNavOpen"
+              aria-haspopup="dialog"
+              aria-controls="sideNav"
+              aria-expanded="false"
+              class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-fg-muted hover:text-accent">
               <span class="sr-only">Open main menu</span>
               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -184,45 +198,41 @@
             </button>
           </div>
           <div class="hidden lg:flex lg:gap-x-8">
-            <a href="/jurisdictions" class="text-sm font-semibold leading-6 text-gray-900">Jurisdictions</a>
-            <a href="/topics" class="text-sm font-semibold leading-6 text-gray-900">Topics</a>
-            <a href="/projects" class="text-sm font-semibold leading-6 text-gray-900">Projects</a>
-            <a href="/public-funds" class="text-sm font-semibold leading-6 text-gray-900">Funds</a>
-            <a href="/map" class="text-sm font-semibold leading-6 text-gray-900">Map</a>
-            <a href="/atlas" class="text-sm font-semibold leading-6 text-gray-900">Atlas</a>
+            <a href="/jurisdictions" class="text-sm font-semibold leading-6 text-fg hover:text-accent">Jurisdictions</a>
+            <a href="/topics" class="text-sm font-semibold leading-6 text-fg hover:text-accent">Topics</a>
+            <a href="/projects" class="text-sm font-semibold leading-6 text-fg hover:text-accent">Projects</a>
+            <a href="/public-funds" class="text-sm font-semibold leading-6 text-fg hover:text-accent">Funds</a>
+            <a href="/map" class="text-sm font-semibold leading-6 text-fg hover:text-accent">Map</a>
+            <a href="/atlas" class="text-sm font-semibold leading-6 text-fg hover:text-accent">Atlas</a>
           </div>
-          <div class="hidden lg:flex lg:items-center lg:gap-x-6 lg:ml-6 lg:border-l lg:border-gray-300 lg:pl-6">
-            <a href="/blog" class="text-sm leading-6 text-gray-500 hover:text-gray-900">Blog</a>
-            <a href="/experiments" class="text-sm leading-6 text-gray-500 hover:text-gray-900">Experiments</a>
+          <div class="hidden lg:flex lg:items-center lg:gap-x-6 lg:ml-6 lg:border-l lg:border-border-strong lg:pl-6">
+            <a href="/blog" class="text-sm leading-6 text-fg-muted hover:text-accent">Blog</a>
+            <a href="/experiments" class="text-sm leading-6 text-fg-muted hover:text-accent">Experiments</a>
           </div>
         </nav>
       </header>
 
-      <!-- Mobile drawer backdrop -->
-      <div
-        id="sideNavBackdrop"
-        style="position:fixed;inset:0;z-index:50;background:rgba(17,24,39,0.5);opacity:0;pointer-events:none;transition:opacity 300ms;"
-        aria-hidden="true">
-      </div>
-      <!-- Mobile drawer -->
-      <div
+      <!-- Mobile menu. A native dialog keeps focus inside it, closes on Escape
+           and returns focus to the button that opened it. -->
+      <dialog
         id="sideNav"
-        style="position:fixed;top:0;right:0;bottom:0;left:auto;z-index:50;width:20rem;max-width:100vw;background:#ffffff;box-shadow:-4px 0 16px rgba(0,0,0,0.1);transform:translateX(100%);transition:transform 300ms ease-in-out;"
-        role="dialog"
-        aria-modal="true">
-        <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-200">
+        aria-label="Menu"
+        class="left-auto h-dvh max-h-none w-80 max-w-full translate-x-full overflow-y-auto border-l border-border bg-bg text-fg transition-all transition-discrete duration-300 open:translate-x-0 backdrop:bg-fg/50 motion-reduce:transition-none starting:open:translate-x-full">
+        <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-border">
           <a
             href="/"
-            class="-m-1.5 p-1.5 flex items-center gap-2 focus:outline-none focus-visible:outline-none">
+            class="-m-1.5 p-1.5 flex items-center gap-2">
             <img
               class="h-10 w-10 rounded-full"
               src="/assets/images/logo2.png"
               alt="Open Solano logo">
-            <span class="text-base font-semibold text-gray-900">Open Solano</span>
+            <span class="text-base font-semibold text-fg">Open Solano</span>
           </a>
           <button
             type="button"
-            class="-m-2.5 rounded-md p-2.5 text-gray-700 sideNavToggleButton">
+            id="sideNavClose"
+            autofocus
+            class="-m-2.5 rounded-md p-2.5 text-fg-muted hover:text-accent">
             <span class="sr-only">Close menu</span>
             <svg
               class="h-6 w-6"
@@ -238,87 +248,94 @@
             </svg>
           </button>
         </div>
-        <nav class="px-6 py-6">
+        <nav
+          class="px-6 py-6"
+          aria-label="Menu">
           <div class="space-y-1">
             <a
               href="/jurisdictions"
-              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-gray-50">
+              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-fg hover:bg-surface">
               Jurisdictions
             </a>
             <a
               href="/topics"
-              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-gray-50">
+              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-fg hover:bg-surface">
               Topics
             </a>
             <a
               href="/projects"
-              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-gray-50">
+              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-fg hover:bg-surface">
               Projects
             </a>
             <a
               href="/public-funds"
-              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-gray-50">
+              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-fg hover:bg-surface">
               Funds
             </a>
             <a
               href="/map"
-              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-gray-50">
+              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-fg hover:bg-surface">
               Map
             </a>
             <a
               href="/atlas"
-              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-gray-900 hover:bg-gray-50">
+              class="block rounded-lg px-3 py-2.5 text-base font-semibold text-fg hover:bg-surface">
               Atlas
             </a>
           </div>
-          <div class="mt-4 pt-4 border-t border-gray-200 space-y-1">
+          <div class="mt-4 pt-4 border-t border-border space-y-1">
             <a
               href="/blog"
-              class="block rounded-lg px-3 py-2.5 text-base text-gray-500 hover:bg-gray-50 hover:text-gray-900">
+              class="block rounded-lg px-3 py-2.5 text-base text-fg-muted hover:bg-surface hover:text-fg">
               Blog
             </a>
             <a
               href="/experiments"
-              class="block rounded-lg px-3 py-2.5 text-base text-gray-500 hover:bg-gray-50 hover:text-gray-900">
+              class="block rounded-lg px-3 py-2.5 text-base text-fg-muted hover:bg-surface hover:text-fg">
               Experiments
             </a>
           </div>
         </nav>
+      </dialog>
+
+      <div
+        id="main-content"
+        tabindex="-1"
+        class="focus:outline-none">
+        {{ content }}
       </div>
 
-      {{ content }}
-      
       {% include footer.html %}
     </div>
     <script>
       (function() {
         var nav = document.getElementById("sideNav");
-        var backdrop = document.getElementById("sideNavBackdrop");
-        var isOpen = false;
+        var openButton = document.getElementById("sideNavOpen");
 
-        function openNav() {
-          isOpen = true;
+        openButton.addEventListener("click", function() {
+          nav.showModal();
+          openButton.setAttribute("aria-expanded", "true");
           document.body.style.overflow = "hidden";
-          backdrop.style.opacity = "1";
-          backdrop.style.pointerEvents = "auto";
-          nav.style.transform = "translateX(0)";
-        }
-
-        function closeNav() {
-          isOpen = false;
-          document.body.style.overflow = "";
-          backdrop.style.opacity = "0";
-          backdrop.style.pointerEvents = "none";
-          nav.style.transform = "translateX(100%)";
-        }
-
-        document.querySelectorAll(".sideNavToggleButton").forEach(function(btn) {
-          btn.addEventListener("click", function() {
-            isOpen ? closeNav() : openNav();
-          });
         });
 
-        backdrop.addEventListener("click", closeNav);
+        document.getElementById("sideNavClose").addEventListener("click", function() {
+          nav.close();
+        });
+
+        // Runs however the menu closes: the button, Escape or a tap outside.
+        nav.addEventListener("close", function() {
+          openButton.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        });
+
+        nav.addEventListener("click", function(event) {
+          if (event.target === nav && event.clientX < nav.getBoundingClientRect().left) nav.close();
+        });
+
+        // The menu button is hidden on wide screens, so close the menu there.
+        window.matchMedia("(min-width: 64rem)").addEventListener("change", function(event) {
+          if (event.matches && nav.open) nav.close();
+        });
       })();
     </script>
     <div

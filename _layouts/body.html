@@ -1,21 +1,12 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta charset="utf-8">
-    <title>{{ page.title }} - {{ site.title }}</title>
-    <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
-    <script src="/assets/js/jquery.min.js"></script>
-    {% include gtm.html %}
-  </head>
-  <body>
-    Agency pages
-    {{ content }}
-    <script
-      async
-      src="https://open.fyi/embed.js"
-      data-token="QV0ApaHSHJEZGA-QF6XtfDE-ZDIG647B"
-      data-position="bottom-left"
-    ></script>
-  </body>
-</html>
+---
+layout: default
+---
+
+<main
+  class="mx-auto max-w-7xl px-6 pt-28 pb-16 lg:px-8">
+  <h1
+    class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+    {{ page.name }}
+  </h1>
+  {{ content }}
+</main>
