@@ -276,8 +276,13 @@ permalink: /public-funds/
           class="font-medium text-accent underline hover:text-accent-hover">Compare all seven cities per resident</a>
       </p>
 
+      <div
+        class="mt-8 overflow-x-auto"
+        tabindex="0"
+        role="region"
+        aria-label="General Fund totals by city">
       <table
-        class="mt-8 w-full max-w-3xl border-collapse text-right text-sm tabular-nums sm:text-base">
+        class="w-full max-w-3xl border-collapse text-right text-sm tabular-nums sm:text-base">
         <thead>
           <tr
             class="border-b-2 border-border-strong text-fg">
@@ -398,6 +403,7 @@ permalink: /public-funds/
           </tr>
         </tbody>
       </table>
+      </div>
 
       {% assign sides = "expenditures,revenues" | split: "," %}
       {% for side in sides %}
