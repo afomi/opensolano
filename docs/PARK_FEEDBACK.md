@@ -25,7 +25,7 @@ Vacaville parks, run by Ryan as a private citizen. Signs live in
 | Park list + centers (40 parks, GIS) | `_data/vacaville_parks.yml` |
 | Browser logic (query param, picker, nearby parks, submit) | `assets/js/park-feedback.js` |
 | Unit tests (pure helpers) | `test/park-feedback.test.js` — `npm test` |
-| Data + built-page checks | `scripts/test_feedback_page.py` — `npm test` |
+| Data + built-page checks | `scripts/test_feedback_page.rb` — `npm test` |
 
 - `?park=<slug>` pre-selects the park, fills hidden `park_slug` / `park_name`, and marks
   `source=sign`. A bare `/feedback` shows the picker and marks `source=web`.

@@ -51,5 +51,5 @@ exclude:
   - package-lock.json
   - tmp/
   - test/
-  - scripts/test_feedback_page.py
+  - scripts/test_feedback_page.rb
   - docs/PARK_FEEDBACK.md
