@@ -59,17 +59,15 @@
 
 - id: city-budget-comparison
   title: "City budget comparison"
-  description: "General fund revenue and spending for Fairfield, Vallejo and Vacaville, side by side."
+  description: "What the Vallejo and Vacaville General Funds received and spent, side by side."
   page: /public-funds/
   file: _data/budgets.yml
-  covers: "FY 2024-25"
-  last_updated: 2026-03-12
+  covers: "FY 2023-24 actual results"
+  last_updated: 2027-01-01
   sources:
-    - name: "City of Fairfield: Finance"
-      url: https://www.fairfield.ca.gov/government/departments/finance
-    - name: "City of Vallejo: budget"
+    - name: "City of Vallejo: FY 2026-27 Adopted Budget, pages 24, 68 and 85"
       url: https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget
-    - name: "City of Vacaville: Finance Department"
+    - name: "City of Vacaville: FY 2025-26 Final Budget, pages 9, 13 and 181"
       url: https://www.cityofvacaville.gov/government/finance
 
 - id: vacaville-checkbook

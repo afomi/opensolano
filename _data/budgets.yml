@@ -1,125 +1,177 @@
-# FY2025 Municipal Budget Data — Solano County Cities
-# Sources: Adopted budget documents from each city's finance department.
-# All figures in millions USD. General fund only unless noted.
+# General Fund comparison, shown on /public-funds/ and /experiments/taxpayer-receipt.
 #
-# Last updated: 2026-03-12
-# Note: Rio Vista and Dixon budgets are pending — smaller cities often
-# publish later or in less accessible formats.
+# Every amount is in exact dollars, as printed in the city's own document.
+# Names are the city's own. `parts` lists the printed lines behind a grouped amount.
+# Pages are printed page numbers. `pdf_pages` says where that page sits in the PDF.
+# Percentages and per-resident figures are computed on the page, never typed here.
+# Run `ruby scripts/test_budgets.rb` after every change.
+#
+# FY 2023-24 is used because it is the latest year for which both documents
+# print what was actually received and spent. For FY 2024-25, Vallejo prints
+# audited results while Vacaville prints projected revenue and an adjusted budget.
 
-fiscal_year: "FY2024-25"
+fiscal_year: "FY 2023-24"
+basis: "Actual results"
+last_updated: "2027-01-01"
 
 cities:
-  - slug: fairfield
-    name: Fairfield
-    population: 119881
-    general_fund_revenue: 168.2
-    general_fund_expenditure: 165.8
-    total_budget: 432.5
-    top_expenditures:
-      - category: Public Safety
-        amount: 78.4
-        pct_of_general_fund: 47.3
-      - category: Community Development
-        amount: 18.2
-        pct_of_general_fund: 11.0
-      - category: Public Works
-        amount: 16.9
-        pct_of_general_fund: 10.2
-      - category: Parks & Recreation
-        amount: 14.1
-        pct_of_general_fund: 8.5
-      - category: General Government
-        amount: 22.7
-        pct_of_general_fund: 13.7
-    top_revenues:
-      - source: Sales Tax
-        amount: 52.3
-        pct_of_general_fund: 31.1
-      - source: Property Tax
-        amount: 41.8
-        pct_of_general_fund: 24.9
-      - source: Other Taxes
-        amount: 28.6
-        pct_of_general_fund: 17.0
-      - source: Charges for Services
-        amount: 18.9
-        pct_of_general_fund: 11.2
-    source_url: "https://www.fairfield.ca.gov/government/departments/finance"
-    last_updated: "2026-03-12"
-
   - slug: vallejo
     name: Vallejo
-    population: 121692
-    general_fund_revenue: 152.7
-    general_fund_expenditure: 158.3
-    total_budget: 389.1
-    top_expenditures:
-      - category: Public Safety
-        amount: 82.1
-        pct_of_general_fund: 51.9
-      - category: Public Works
-        amount: 15.3
-        pct_of_general_fund: 9.7
-      - category: Community Development
-        amount: 11.8
-        pct_of_general_fund: 7.5
-      - category: General Government
-        amount: 19.4
-        pct_of_general_fund: 12.3
-      - category: Parks & Recreation
-        amount: 8.2
-        pct_of_general_fund: 5.2
-    top_revenues:
-      - source: Sales Tax
-        amount: 44.1
-        pct_of_general_fund: 28.9
-      - source: Property Tax
-        amount: 38.6
-        pct_of_general_fund: 25.3
-      - source: Measure B Sales Tax
-        amount: 15.2
-        pct_of_general_fund: 10.0
-      - source: Utility Users Tax
-        amount: 12.8
-        pct_of_general_fund: 8.4
-    source_url: "https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget"
-    last_updated: "2026-03-12"
-    notes: "Vallejo emerged from Chapter 9 bankruptcy in 2011. Budget reflects ongoing fiscal recovery and pension cost pressures."
+    fiscal_year: "FY 2023-24"
+    basis: "Actual, from the Audited column"
+    includes: "Measure B/V and Measure P sales taxes"
+    population: 123287
+    revenue_total: 162998953
+    spending_total: 156622349
+    public_safety: [Police, Fire]
+    source:
+      document: "City of Vallejo FY 2026-2027 Adopted Budget"
+      url: "https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget"
+      retrieved: "2027-01-01"
+      pages:
+        revenue: 68
+        spending: 85
+        population: 24
+      pdf_pages:
+        revenue: 75
+        spending: 92
+        population: 31
+      population_from: "U.S. Census Bureau, 2024 estimate"
+    revenues:
+      - name: Property Tax
+        amount: 37663135
+        parts:
+          Property Tax: 24344886
+          Property Tax in-lieu (MVLF): 13318249
+      - name: Measure B/V
+        amount: 20619791
+      - name: Sales Tax
+        amount: 19823384
+      - name: Measure P
+        amount: 17771948
+      - name: Program Revenues
+        amount: 17090821
+      - name: Other
+        amount: 15872353
+      - name: Utility User Tax
+        amount: 14778700
+      - name: ARPA Revenues
+        amount: 8308597
+      - name: Franchise
+        amount: 7059323
+      - name: Measure C
+        amount: 2061223
+      - name: Property Transfer Tax
+        amount: 1949678
+    expenditures:
+      - name: Police
+        amount: 54002030
+      - name: Fire
+        amount: 34988360
+      - name: Citywide
+        amount: 26554413
+      - name: Administration
+        amount: 17879925
+      - name: Public Works
+        amount: 9623511
+      - name: Measure P
+        amount: 6998200
+      - name: Planning & Development Services
+        amount: 5612611
+      - name: Encumbrances
+        amount: 963299
+    notes:
+      - "The budget book lists Measure P spending on its own line, so the police and fire figures leave it out."
+      - "Revenue includes $8.3 million in one-time federal recovery money (ARPA)."
 
   - slug: vacaville
     name: Vacaville
-    population: 103590
-    general_fund_revenue: 131.4
-    general_fund_expenditure: 128.9
-    total_budget: 341.7
-    top_expenditures:
-      - category: Public Safety
-        amount: 61.8
-        pct_of_general_fund: 47.9
-      - category: Community Services
-        amount: 14.7
-        pct_of_general_fund: 11.4
-      - category: Public Works
-        amount: 12.3
-        pct_of_general_fund: 9.5
-      - category: General Government
-        amount: 17.2
-        pct_of_general_fund: 13.3
-      - category: Community Development
-        amount: 9.8
-        pct_of_general_fund: 7.6
-    top_revenues:
-      - source: Sales Tax
-        amount: 45.2
-        pct_of_general_fund: 34.4
-      - source: Property Tax
-        amount: 33.1
-        pct_of_general_fund: 25.2
-      - source: Other Taxes
-        amount: 18.4
-        pct_of_general_fund: 14.0
-      - source: Charges for Services
-        amount: 14.2
-        pct_of_general_fund: 10.8
-    source_url: "https://www.ci.vacaville.ca.us/government/finance"
-    last_updated: "2026-03-12"
+    fiscal_year: "FY 2023-24"
+    basis: "Actual, from the Actual column"
+    includes: "Measure M sales tax"
+    population: 102173
+    revenue_total: 140495499
+    spending_total: 147206059
+    public_safety: [Police Department, Fire Department]
+    source:
+      document: "City of Vacaville FY2025-26 Final Budget Document"
+      url: "https://www.cityofvacaville.gov/government/finance"
+      retrieved: "2026-07-22"
+      pages:
+        revenue: 9
+        spending: 13
+        population: 181
+      pdf_pages:
+        revenue: 61
+        spending: 65
+        population: 233
+      population_from: "California Department of Finance, January 2024"
+    revenues:
+      - name: Property tax
+        amount: 38894892
+        parts:
+          Property tax: 19701015
+          Property tax in lieu of VLF: 13387981
+          RDA Pass-Through/TI Excess: 5805896
+      - name: Sales tax
+        amount: 27902823
+      - name: Other taxes
+        amount: 24937917
+        parts:
+          Franchise tax: 5458043
+          Paramedic tax: 6757565
+          Transient lodging tax: 2051656
+          Excise tax: 9188231
+          Real property transfer tax: 489449
+          Business license tax: 429993
+          Public safety sales tax: 562980
+      - name: Measure M
+        amount: 22588804
+      - name: Departmental fees and charges
+        amount: 13732097
+      - name: Transfers In
+        amount: 7635217
+      - name: Intergovernmental
+        amount: 2799867
+      - name: Other revenues
+        amount: 2003882
+    expenditures:
+      - name: Police Department
+        amount: 51775795
+      - name: Fire Department
+        amount: 40334342
+      - name: Public Works Department
+        amount: 15133696
+        parts:
+          General: 11267289
+          Park Maintenance: 3866407
+      - name: City Administration # grouped as on printed page 11
+        amount: 14627341
+        parts:
+          City Manager's Office/Administration: 2928664
+          Economic Development: 834916
+          Finance: 4940604
+          Human Resources: 3161040
+          Information Technology: 2762117
+      - name: Transfers
+        amount: 12180425
+      - name: Parks & Recreation Department
+        amount: 10910496
+      - name: Non-Departmental
+        amount: 5824011
+      - name: City Attorney
+        amount: 2197206
+      - name: City Council/Treasurer
+        amount: 367199
+      - name: Housing and Community Services
+        amount: 114544
+      - name: Internal Cost Allocation
+        amount: -6258996
+    notes:
+      - "Internal Cost Allocation is overhead that other city funds pay back, so it lowers the total."
+      - "The city's audited report counts some items differently, and shows the General Fund balance falling by $2.5 million that year (Annual Comprehensive Financial Report, page 109)."
+
+# Cities whose figures are being checked against a published document.
+rechecking:
+  - name: Fairfield
+    url: "https://www.fairfield.ca.gov/government/city-departments/finance/financial-reports"

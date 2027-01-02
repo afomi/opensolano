@@ -55,4 +55,5 @@ exclude:
   - docs/PARK_FEEDBACK.md
   - scripts/test_datasets.rb
   - scripts/test_budget_flows.rb
+  - scripts/test_budgets.rb
   - docs/PRODUCT.md

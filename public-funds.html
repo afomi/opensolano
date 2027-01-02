@@ -240,116 +240,258 @@ permalink: /public-funds/
     </div>
 
     <!-- City Budget Comparison -->
-    {% if site.data.budgets %}
-    <div class="bg-white border border-gray-200 rounded-xl p-8 mb-16">
-      <h2 class="text-2xl font-bold text-gray-900 mb-2">City Budget Comparison</h2>
-      <p class="text-gray-600 mb-2">
-        General fund revenue and expenditure for {{ site.data.budgets.fiscal_year }}.
+    {% assign budgets = site.data.budgets %}
+    {% if budgets %}
+    <section
+      id="city-budget-comparison"
+      class="mb-16 rounded-xl border border-border bg-white p-5 sm:p-8">
+      <h2
+        class="text-2xl font-bold text-fg">
+        City Budget Comparison
+      </h2>
+      <p
+        class="mt-2 max-w-prose text-fg-muted">
+        Here is what each city's General Fund received and spent in {{ budgets.fiscal_year }}, the year that ended June 30, 2024.
+        These are actual results, and it is the latest year both cities' documents show them.
       </p>
-      <p class="text-xs text-gray-400 mb-8">
-        Last updated: {{ site.data.budgets.cities[0].last_updated }}. Source: adopted budget documents from each city's finance department.
+      <p
+        class="mt-2 max-w-prose text-fg-muted">
+        {% for city in budgets.cities %}
+        {{ city.name }}'s figures include its {{ city.includes }}.
+        {% endfor %}
       </p>
-      <p class="mb-8">
+      {% for city in budgets.rechecking %}
+      <p
+        class="mt-2 max-w-prose text-fg-muted">
+        We are rechecking {{ city.name }}'s figures against the city's budget, and will add them here with page numbers.
+        You can read <a
+          href="{{ city.url }}"
+          class="text-accent underline hover:text-accent-hover">{{ city.name }}'s financial reports</a> in the meantime.
+      </p>
+      {% endfor %}
+      <p
+        class="mt-4">
         <a
           href="/per-resident/"
-          class="font-medium text-teal-700 underline"
-        >Compare all seven cities per resident</a>
+          class="font-medium text-accent underline hover:text-accent-hover">Compare all seven cities per resident</a>
       </p>
 
-      <!-- Summary Table -->
-      <div class="overflow-x-auto mb-12">
-        <table class="w-full border-collapse">
-          <thead>
-            <tr class="border-b-2 border-gray-200">
-              <th class="text-left py-4 px-4 font-semibold text-gray-900">City</th>
-              <th class="text-right py-4 px-4 font-semibold text-gray-900">Population</th>
-              <th class="text-right py-4 px-4 font-semibold text-gray-900">Revenue</th>
-              <th class="text-right py-4 px-4 font-semibold text-gray-900">Expenditure</th>
-              <th class="text-right py-4 px-4 font-semibold text-gray-900">Balance</th>
-              <th class="text-right py-4 px-4 font-semibold text-gray-900">Per Capita</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-100">
-            {% for city in site.data.budgets.cities %}
-            <tr class="hover:bg-gray-50">
-              <td class="py-4 px-4">
-                <div class="font-medium text-gray-900">{{ city.name }}</div>
-              </td>
-              <td class="py-4 px-4 text-right text-gray-600">{{ city.population | round }}</td>
-              <td class="py-4 px-4 text-right font-semibold text-green-600">${{ city.general_fund_revenue }}M</td>
-              <td class="py-4 px-4 text-right font-semibold text-red-600">${{ city.general_fund_expenditure }}M</td>
-              {% assign balance = city.general_fund_revenue | minus: city.general_fund_expenditure %}
-              <td class="py-4 px-4 text-right font-semibold {% if balance >= 0 %}text-green-600{% else %}text-red-600{% endif %}">
-                {% if balance >= 0 %}+{% endif %}${{ balance }}M
-              </td>
-              <td class="py-4 px-4 text-right text-gray-600">
-                ${{ city.general_fund_expenditure | times: 1000000 | divided_by: city.population | round }}
-              </td>
-            </tr>
+      <table
+        class="mt-8 w-full max-w-3xl border-collapse text-right text-sm tabular-nums sm:text-base">
+        <thead>
+          <tr
+            class="border-b-2 border-border-strong text-fg">
+            <th
+              scope="col"
+              class="py-3 pr-2 text-left font-semibold">
+              General Fund, {{ budgets.fiscal_year }}
+            </th>
+            {% for city in budgets.cities %}
+            <th
+              scope="col"
+              class="py-3 pl-3 font-semibold">
+              {{ city.name }}
+            </th>
             {% endfor %}
-          </tbody>
-        </table>
-      </div>
+          </tr>
+        </thead>
+        <tbody
+          class="divide-y divide-border text-fg">
+          <tr>
+            <th
+              scope="row"
+              class="py-3 pr-2 text-left font-normal text-fg-muted">
+              Revenue
+            </th>
+            {% for city in budgets.cities %}
+            <td
+              class="py-3 pl-3">
+              ${{ city.revenue_total | number_with_delimiter }}
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th
+              scope="row"
+              class="py-3 pr-2 text-left font-normal text-fg-muted">
+              Spending
+            </th>
+            {% for city in budgets.cities %}
+            <td
+              class="py-3 pl-3">
+              ${{ city.spending_total | number_with_delimiter }}
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th
+              scope="row"
+              class="py-3 pr-2 text-left font-normal text-fg-muted">
+              Revenue minus spending
+            </th>
+            {% for city in budgets.cities %}
+            {% assign difference = city.revenue_total | minus: city.spending_total %}
+            {% assign size = difference | abs | number_with_delimiter %}
+            <td
+              class="py-3 pl-3 {% if difference < 0 %}text-negative{% else %}text-positive{% endif %}">
+              {% if difference < 0 %}&minus;{% else %}+{% endif %}${{ size }}
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th
+              scope="row"
+              class="py-3 pr-2 text-left font-normal text-fg-muted">
+              Police and fire, share of spending
+            </th>
+            {% for city in budgets.cities %}
+            {% assign safety = 0 %}
+            {% for line in city.expenditures %}
+            {% if city.public_safety contains line.name %}
+            {% assign safety = safety | plus: line.amount %}
+            {% endif %}
+            {% endfor %}
+            <td
+              class="py-3 pl-3">
+              {{ safety | times: 100.0 | divided_by: city.spending_total | round: 1 }}%
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th
+              scope="row"
+              class="py-3 pr-2 text-left font-normal text-fg-muted">
+              Residents
+            </th>
+            {% for city in budgets.cities %}
+            <td
+              class="py-3 pl-3">
+              {{ city.population | number_with_delimiter }}
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th
+              scope="row"
+              class="py-3 pr-2 text-left font-normal text-fg-muted">
+              Revenue per resident
+            </th>
+            {% for city in budgets.cities %}
+            <td
+              class="py-3 pl-3">
+              ${{ city.revenue_total | times: 1.0 | divided_by: city.population | round | number_with_delimiter }}
+            </td>
+            {% endfor %}
+          </tr>
+          <tr>
+            <th
+              scope="row"
+              class="py-3 pr-2 text-left font-normal text-fg-muted">
+              Spending per resident
+            </th>
+            {% for city in budgets.cities %}
+            <td
+              class="py-3 pl-3">
+              ${{ city.spending_total | times: 1.0 | divided_by: city.population | round | number_with_delimiter }}
+            </td>
+            {% endfor %}
+          </tr>
+        </tbody>
+      </table>
 
-      <!-- Per-City Expenditure Breakdown -->
-      <h3 class="text-xl font-bold text-gray-900 mb-6">Where the Money Goes</h3>
-      <div class="grid gap-8 sm:grid-cols-1 lg:grid-cols-3 mb-12">
-        {% for city in site.data.budgets.cities %}
-        <div class="bg-gray-50 rounded-xl p-6">
-          <h4 class="font-semibold text-gray-900 mb-4">{{ city.name }}</h4>
-          <div class="space-y-3">
-            {% for exp in city.top_expenditures %}
-            <div>
-              <div class="flex justify-between text-sm mb-1">
-                <span class="text-gray-700">{{ exp.category }}</span>
-                <span class="font-medium text-gray-900">${{ exp.amount }}M ({{ exp.pct_of_general_fund }}%)</span>
+      {% assign sides = "expenditures,revenues" | split: "," %}
+      {% for side in sides %}
+      <h3
+        class="mt-12 text-xl font-bold text-fg">
+        {% if side == "expenditures" %}Where the Money Goes{% else %}Where the Money Comes From{% endif %}
+      </h3>
+      <div
+        class="mt-6 grid gap-8 lg:grid-cols-2">
+        {% for city in budgets.cities %}
+        {% if side == "expenditures" %}
+        {% assign total = city.spending_total %}
+        {% assign page = city.source.pages.spending %}
+        {% else %}
+        {% assign total = city.revenue_total %}
+        {% assign page = city.source.pages.revenue %}
+        {% endif %}
+        <div
+          class="rounded-xl bg-surface p-5">
+          <h4
+            class="font-semibold text-fg">
+            {{ city.name }}
+          </h4>
+          <ul
+            class="mt-4 space-y-3 text-sm">
+            {% for line in city[side] %}
+            {% assign share = line.amount | times: 100.0 | divided_by: total | round: 1 %}
+            {% assign millions = line.amount | abs | divided_by: 1000000.0 | round: 1 %}
+            <li>
+              <div
+                class="flex justify-between gap-4">
+                <span
+                  class="text-fg-muted">{{ line.name }}</span>
+                <span
+                  class="shrink-0 font-medium tabular-nums text-fg">{% if line.amount < 0 %}&minus;{% endif %}${{ millions }}M ({% if line.amount < 0 %}&minus;{% endif %}{{ share | abs }}%)</span>
               </div>
-              <div class="bg-gray-200 rounded-full h-2">
-                <div class="bg-indigo-500 h-2 rounded-full"
-                  style="width: {{ exp.pct_of_general_fund }}%"></div>
+              {% if line.amount > 0 %}
+              <div
+                class="mt-1 h-2 rounded-full bg-border">
+                <div
+                  class="h-2 rounded-full bg-accent"
+                  style="width: {{ share }}%"></div>
               </div>
-            </div>
+              {% endif %}
+            </li>
             {% endfor %}
-          </div>
-          {% if city.notes %}
-          <p class="mt-4 text-xs text-gray-500 italic">{{ city.notes }}</p>
-          {% endif %}
-          {% if city.source_url %}
-          <a href="{{ city.source_url }}"
-            target="_blank"
-            class="inline-flex items-center mt-4 text-xs text-indigo-600 hover:text-indigo-500">
-            Source
-            <span class="ml-1">&rarr;</span>
-          </a>
-          {% endif %}
+          </ul>
+          <p
+            class="mt-4 text-sm text-fg-muted">
+            <a
+              href="{{ city.source.url }}"
+              class="text-accent underline hover:text-accent-hover">{{ city.source.document }}</a>, page {{ page }}.
+          </p>
         </div>
         {% endfor %}
       </div>
+      {% endfor %}
 
-      <!-- Revenue Breakdown -->
-      <h3 class="text-xl font-bold text-gray-900 mb-6">Where the Money Comes From</h3>
-      <div class="grid gap-8 sm:grid-cols-1 lg:grid-cols-3">
-        {% for city in site.data.budgets.cities %}
-        <div class="bg-gray-50 rounded-xl p-6">
-          <h4 class="font-semibold text-gray-900 mb-4">{{ city.name }}</h4>
-          <div class="space-y-3">
-            {% for rev in city.top_revenues %}
-            <div>
-              <div class="flex justify-between text-sm mb-1">
-                <span class="text-gray-700">{{ rev.source }}</span>
-                <span class="font-medium text-gray-900">${{ rev.amount }}M ({{ rev.pct_of_general_fund }}%)</span>
-              </div>
-              <div class="bg-gray-200 rounded-full h-2">
-                <div class="bg-green-500 h-2 rounded-full"
-                  style="width: {{ rev.pct_of_general_fund }}%"></div>
-              </div>
-            </div>
+      <h3
+        class="mt-12 text-xl font-bold text-fg">
+        About These Figures
+      </h3>
+      <div
+        class="mt-4 grid gap-8 text-sm text-fg-muted lg:grid-cols-2">
+        {% for city in budgets.cities %}
+        <div>
+          <h4
+            class="font-semibold text-fg">
+            {{ city.name }}
+          </h4>
+          <ul
+            class="mt-2 list-disc space-y-1 pl-5">
+            <li>
+              {{ city.basis }} of the {{ city.source.document }}: revenue on page {{ city.source.pages.revenue }}, spending on page {{ city.source.pages.spending }}.
+              We read it on {{ city.source.retrieved | date: "%B %-d, %Y" }}.
+            </li>
+            <li>
+              Residents: {{ city.source.population_from }}, page {{ city.source.pages.population }}.
+            </li>
+            {% for note in city.notes %}
+            <li>
+              {{ note }}
+            </li>
             {% endfor %}
-          </div>
+          </ul>
         </div>
         {% endfor %}
       </div>
-    </div>
+      <p
+        class="mt-6 max-w-prose text-sm text-fg-muted">
+        Each city sorts its departments in its own way, so the totals compare more closely than the lines do.
+        Percentages are shares of each city's General Fund total.
+      </p>
+    </section>
     {% endif %}
 
     <!-- Related Analysis -->
