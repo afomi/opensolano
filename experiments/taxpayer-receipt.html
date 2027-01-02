@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Taxpayer Receipt — Vacaville FY2024-25"
-description: "An itemized receipt showing where a Vacaville resident's tax dollars went in FY2024-25, broken down line by line."
+title: "Taxpayer Receipt: Vacaville FY2023-24"
+description: "An itemized receipt showing where a Vacaville resident's tax dollars went in FY2023-24, broken down line by line."
 permalink: /experiments/taxpayer-receipt
 ---
 
@@ -223,7 +223,7 @@ permalink: /experiments/taxpayer-receipt
   .pension-callout-marker {
     width: 12px;
     height: 12px;
-    border: 2px dashed var(--pension-red);
+    border: 2px solid var(--pension-red);
     border-radius: 2px;
     flex-shrink: 0;
     margin-top: 3px;
@@ -362,21 +362,8 @@ permalink: /experiments/taxpayer-receipt
     opacity: 1;
   }
 
-  .receipt-line.pension-line {
-    background: var(--pension-bg);
-    border-left: 2px solid var(--pension-red);
-    margin: 0.25rem 0;
-    padding-left: calc(1.5rem - 2px);
-  }
 
-  .receipt-line.pension-line .receipt-line-label {
-    color: var(--pension-red);
-    font-style: italic;
-  }
 
-  .receipt-line.pension-line .receipt-line-amount {
-    color: var(--pension-red);
-  }
 
   .receipt-divider {
     border: none;
@@ -578,47 +565,50 @@ permalink: /experiments/taxpayer-receipt
     .receipt-header { padding: 1rem 1rem 0.75rem; }
     .receipt-input-row { padding: 0.75rem 1rem; }
     .pension-callout { flex-direction: column; gap: 0.5rem; }
-    .receipt-line.pension-line { padding-left: calc(1rem - 2px); }
     .receipt-line.new-tax { padding-left: calc(1rem - 2px); }
   }
 </style>
 
+{% assign city = site.data.budgets.cities | where: "slug", "vacaville" | first %}
+{% comment %} City figures come from _data/budgets.yml, which lists the document and page for each. {% endcomment %}
+{% assign revenue_m = city.revenue_total | divided_by: 1000000.0 | round: 1 %}
+{% assign per_resident = city.revenue_total | times: 1.0 | divided_by: city.population | round | number_with_delimiter %}
 <div class="page">
 
   <!-- HEADER -->
   <div class="header">
     <div class="header-eyebrow">OpenSolano / Civic Data</div>
     <h1>Where Your Tax Dollars Go</h1>
-    <div class="header-sub">City of Vacaville General Fund, FY 2024 -- 25</div>
+    <div class="header-sub">City of Vacaville General Fund, FY 2023-24</div>
   </div>
 
   <!-- SUMMARY STATS -->
   <div class="stats-row">
     <div class="stat-card">
       <div class="stat-label">General Fund Revenue</div>
-      <div class="stat-value" id="stat-revenue">$131.4M<span class="stat-delta" id="delta-revenue"></span></div>
-      <div class="stat-note">All sources, current fiscal year</div>
+      <div class="stat-value" id="stat-revenue">${{ revenue_m }}M<span class="stat-delta" id="delta-revenue"></span></div>
+      <div class="stat-note">Actual, all sources, FY 2023-24</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Per Capita Contribution</div>
-      <div class="stat-value" id="stat-percapita">$1,268<span class="stat-delta" id="delta-percapita"></span></div>
-      <div class="stat-note">Population: 103,590</div>
+      <div class="stat-value" id="stat-percapita">${{ per_resident }}<span class="stat-delta" id="delta-percapita"></span></div>
+      <div class="stat-note">Population: {{ city.population | number_with_delimiter }}</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">Pension + OPEB Share</div>
-      <div class="stat-value">33.2%</div>
-      <div class="stat-note">$42.8M of $128.9M expenditures</div>
+      <div class="stat-label">Pension + OPEB Paid</div>
+      <div class="stat-value">$47.0M</div>
+      <div class="stat-note">By all city funds, FY 2023-24</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">Unfunded Liability / Capita</div>
-      <div class="stat-value">$3,493</div>
+      <div class="stat-value">$3,532</div>
       <div class="stat-note">Pension $286.5M + OPEB $74.4M</div>
     </div>
   </div>
 
   <!-- TOGGLE -->
   <div class="toggle-bar">
-    <span class="toggle-label current-label active" id="label-current">Current Budget</span>
+    <span class="toggle-label current-label active" id="label-current">FY 2023-24 Actual</span>
     <label class="toggle-switch">
       <input type="checkbox" id="toggle-proposed">
       <span class="toggle-track"></span>
@@ -636,9 +626,9 @@ permalink: /experiments/taxpayer-receipt
     <div class="pension-callout">
       <div class="pension-callout-marker"></div>
       <p>
-        <strong>$42.8M in pension and retiree health costs</strong> are embedded across department budgets.
-        That's $413 per resident per year, flowing through every service line &mdash; not visible in any city budget summary.
-        The dashed overlay shows this hidden layer.
+        <strong>The city paid $47.0M toward pensions and retiree health care</strong> in FY 2023-24.
+        That is $460 per resident: $36.5M for pensions and $10.5M for retiree health.
+        It comes from funds across the city, including water and sewer, so it reaches beyond the General Fund shown here.
       </p>
     </div>
   </div>
@@ -650,7 +640,7 @@ permalink: /experiments/taxpayer-receipt
       <div class="receipt-header">
         <div class="receipt-title">Taxpayer Receipt</div>
         <div class="receipt-city">City of Vacaville</div>
-        <div class="receipt-fy">Fiscal Year 2024-25</div>
+        <div class="receipt-fy">Fiscal Year 2023-24</div>
       </div>
       <div class="receipt-input-row">
         <span class="receipt-input-label">Your annual tax contribution</span>
@@ -659,7 +649,7 @@ permalink: /experiments/taxpayer-receipt
           type="text"
           class="receipt-input"
           id="tax-input"
-          value="1,268"
+          value="{{ per_resident }}"
           inputmode="numeric"
           aria-label="Annual tax contribution in dollars">
       </div>
@@ -667,9 +657,9 @@ permalink: /experiments/taxpayer-receipt
         <!-- Populated by JS -->
       </div>
       <div class="receipt-footer">
-        Based on City of Vacaville FY2024-25 adopted budget and FY2024 ACFR.<br>
-        Pension/OPEB figures from audited financial statements (measurement date: June 30, 2023).<br>
-        Per-capita default = general fund revenue / population.
+        Based on {{ city.source.document }}, FY 2023-24 Actual columns: revenue on page {{ city.source.pages.revenue }}, spending on page {{ city.source.pages.spending }}.<br>
+        Each line is that department's share of spending and transfers, before other city funds pay back overhead.<br>
+        Per-resident default = General Fund revenue / population.
       </div>
     </div>
 
@@ -691,7 +681,8 @@ permalink: /experiments/taxpayer-receipt
 
   <!-- FOOTER -->
   <div class="page-footer">
-    Data sources: City of Vacaville FY2024-25 Adopted Budget; City of Vacaville FY2024 Annual Comprehensive Financial Report (ACFR).<br>
+    Data sources: {{ city.source.document }}, pages {{ city.source.pages.revenue }}, {{ city.source.pages.spending }} and {{ city.source.pages.population }}.<br>
+    Pension and retiree health: City of Vacaville FY2024 Annual Comprehensive Financial Report (ACFR), liabilities on page 23 and contributions on pages 77 and 114.<br>
     Proposed tax estimates are illustrative, based on figures discussed at the March 24, 2026 board meeting.<br>
     Built by <a href="https://opensolano.org">OpenSolano</a>. View source data and methodology on GitHub.
   </div>
@@ -705,15 +696,17 @@ permalink: /experiments/taxpayer-receipt
   // =========================================================
   // DATA
   // =========================================================
-  var POPULATION = 103590;
+  var POPULATION = {{ city.population }};
 
+  var BLUES = ['#1e3a5f', '#2d6a9f', '#3a86c4', '#1a7a6d', '#2aa393', '#4a8c6e', '#5a9a80', '#3a6b8c'];
+
+  // Amounts in millions, from _data/budgets.yml
   var CURRENT_REVENUES = [
-    { name: 'Sales Tax', value: 45.2, color: '#1e3a5f' },
-    { name: 'Property Tax', value: 33.1, color: '#2d6a9f' },
-    { name: 'Other Taxes', value: 18.4, color: '#3a86c4' },
-    { name: 'Charges for Services', value: 14.2, color: '#1a7a6d' },
-    { name: 'Other Revenue', value: 20.5, color: '#2aa393' },
-  ];
+    {% for line in city.revenues %}{ name: {{ line.name | jsonify }}, value: {{ line.amount }} / 1e6 },
+    {% endfor %}
+  ].map(withColor);
+
+  var PAID_BACK = { name: 'Overhead paid by other city funds', value: 0, color: '#7a7263' };
 
   var PROPOSED_NEW = [
     { name: 'Sales Tax Increase', value: 3.2, color: '#c4710a' },
@@ -721,21 +714,28 @@ permalink: /experiments/taxpayer-receipt
     { name: 'Sidewalk Vendor Fee', value: 0.4, color: '#e8a030' },
   ];
 
+  // Internal Cost Allocation is printed as negative spending: it is money coming in.
   var EXPENDITURES = [
-    { name: 'Public Safety', value: 61.8, color: '#1e3a5f' },
-    { name: 'General Government', value: 17.2, color: '#3a6b8c' },
-    { name: 'Community Services', value: 14.7, color: '#1a7a6d' },
-    { name: 'Public Works', value: 12.3, color: '#4a8c6e' },
-    { name: 'Community Development', value: 9.8, color: '#5a9a80' },
-  ];
+    {% for line in city.expenditures %}{ name: {{ line.name | jsonify }}, value: {{ line.amount }} / 1e6 },
+    {% endfor %}
+  ].filter(function(e) {
+    if (e.value < 0) PAID_BACK.value -= e.value;
+    return e.value > 0;
+  }).map(withColor);
 
-  // Pension/OPEB embedded costs (proportional to dept budgets)
-  var PENSION_TOTAL = 32.3;
-  var OPEB_TOTAL = 10.5;
-  var PENSION_OPEB_TOTAL = PENSION_TOTAL + OPEB_TOTAL;
+  function withColor(line, i) {
+    return { name: line.name, value: line.value, color: BLUES[i % BLUES.length] };
+  }
 
   var CURRENT_TOTAL_REV = CURRENT_REVENUES.reduce(function(s, r) { return s + r.value; }, 0);
   var PROPOSED_TOTAL_NEW = PROPOSED_NEW.reduce(function(s, r) { return s + r.value; }, 0);
+
+  // Spending was higher than revenue, so the chart shows the difference as a source.
+  var ABOVE_REVENUE = {
+    name: 'Spending above revenue',
+    value: EXPENDITURES.reduce(function(s, e) { return s + e.value; }, 0) - CURRENT_TOTAL_REV - PAID_BACK.value,
+    color: '#c4bdb0'
+  };
 
   // =========================================================
   // TOGGLE STATE
@@ -795,7 +795,7 @@ permalink: /experiments/taxpayer-receipt
     var gfIdx = addNode('General Fund', 'hub', '#444');
 
     // Current revenues
-    CURRENT_REVENUES.forEach(function(r) {
+    CURRENT_REVENUES.concat(PAID_BACK, ABOVE_REVENUE).forEach(function(r) {
       var i = addNode(r.name, 'revenue', r.color);
       links.push({ source: i, target: gfIdx, value: r.value, color: r.color, type: 'current' });
     });
@@ -881,23 +881,6 @@ permalink: /experiments/taxpayer-receipt
         tooltip.style.opacity = 0;
       });
 
-    // Pension/OPEB overlay (dashed stripes on expenditure links)
-    svg.append('g')
-      .attr('fill', 'none')
-      .selectAll('path')
-      .data(graph.links.filter(function(d) { return d.target.type === 'expenditure'; }))
-      .join('path')
-      .attr('d', d3.sankeyLinkHorizontal())
-      .attr('stroke', '#b85430')
-      .attr('stroke-width', function(d) {
-        // Pension/OPEB proportion of this expenditure
-        var expTotal = EXPENDITURES.reduce(function(s, x) { return s + x.value; }, 0);
-        var ratio = PENSION_OPEB_TOTAL / expTotal;
-        return Math.max(1, d.width * ratio);
-      })
-      .attr('stroke-opacity', 0.25)
-      .attr('stroke-dasharray', '4,4');
-
     // Nodes
     var node = svg.append('g')
       .selectAll('g')
@@ -923,12 +906,13 @@ permalink: /experiments/taxpayer-receipt
       .attr('fill', '#c4710a')
       .attr('rx', 1);
 
-    // Labels
+    // Labels sit inside the chart, so none are cut off at its edges
+    function labelsRight(d) { return d.type === 'revenue' || d.type === 'proposed'; }
     node.append('text')
-      .attr('x', function(d) { return d.x0 < width / 2 ? d.x0 - 6 : d.x1 + 6; })
+      .attr('x', function(d) { return labelsRight(d) ? d.x1 + 6 : d.x0 - 6; })
       .attr('y', function(d) { return (d.y1 + d.y0) / 2; })
       .attr('dy', '0.35em')
-      .attr('text-anchor', function(d) { return d.x0 < width / 2 ? 'end' : 'start'; })
+      .attr('text-anchor', function(d) { return labelsRight(d) ? 'start' : 'end'; })
       .attr('font-family', "'IBM Plex Mono', monospace")
       .attr('font-size', function(d) {
         if (width < 500) return '8px';
@@ -941,8 +925,12 @@ permalink: /experiments/taxpayer-receipt
       })
       .text(function(d) {
         var val = d.value || 0;
-        if (d.type === 'hub') return d.name;
-        return d.name + '  $' + val.toFixed(1) + 'M';
+        var narrow = width < 500;
+        if (d.type === 'hub') return narrow ? '' : d.name;
+        var name = d.name;
+        // Short names keep the two sides from overlapping on a phone
+        if (narrow && name.length > 14) name = name.slice(0, 13).trim() + '\u2026';
+        return name + '  $' + val.toFixed(1) + 'M';
       });
   }
 
@@ -988,12 +976,6 @@ permalink: /experiments/taxpayer-receipt
       });
     });
 
-    // Pension/OPEB as embedded overlay
-    var pensionPct = PENSION_TOTAL / totalExpM;
-    var opebPct = OPEB_TOTAL / totalExpM;
-    var pensionAmt = contribution * pensionPct;
-    var opebAmt = contribution * opebPct;
-
     var html = '';
 
     lines.forEach(function(line) {
@@ -1008,20 +990,7 @@ permalink: /experiments/taxpayer-receipt
 
     html += '<hr class="receipt-divider">';
 
-    // Pension/OPEB lines
-    html += '<div class="receipt-line pension-line">' +
-      '<span class="receipt-line-label">incl. Pension Contributions</span>' +
-      '<span class="receipt-line-amount">' + formatDollars(pensionAmt) + '</span>' +
-      '<span class="receipt-line-delta"></span>' +
-    '</div>';
-    html += '<div class="receipt-line pension-line">' +
-      '<span class="receipt-line-label">incl. Retiree Health (OPEB)</span>' +
-      '<span class="receipt-line-amount">' + formatDollars(opebAmt) + '</span>' +
-      '<span class="receipt-line-delta"></span>' +
-    '</div>';
-
     // Proposed new tax lines
-    html += '<hr class="receipt-divider">';
     PROPOSED_NEW.forEach(function(r) {
       var perCapita = r.value * 1000000 / POPULATION;
       html += '<div class="receipt-line new-tax ' + (proposed ? 'visible' : '') + '">' +
