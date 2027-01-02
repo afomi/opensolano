@@ -1,6 +1,8 @@
-url: "https://www.opensolano.org" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://opensolano.org" # the base hostname & protocol for your site; GitHub Pages custom domain is the apex (www 301s here)
 baseurl: "" # the subpath of your site, e.g. /blog
-title: "OpenSolano" # the name of your site, e.g. ACME Corp.
+gtm_container_id: "GTM-TL6VKHX2" # Google Tag Manager container (GTM-...); leave empty to turn it off
+title: "OpenSolano - Civic Data & Government Transparency for Solano County" # the name of your site, e.g. ACME Corp.
+description: "Open-source governance analysis covering Fairfield, Vallejo, Vacaville, Suisun City, Benicia, Dixon, and Rio Vista. Municipal budgets, impact fees, and civic transparency for all Solano County jurisdictions."
 
 collections_dir: collections
 
@@ -23,15 +25,33 @@ collections:
   services:
     output: true
     permalink: /services/:id
+  projects:
+    output: true
+    permalink: /projects/:path/
 
 plugins:
-  - jekyll-postcss
+  - jekyll-datapage-generator
 
-postcss:
-  cache: false
+page_gen:
+  - data: vacaville_parks.parks
+    template: park
+    name: slug
+    title: park_name
+    dir: cities/vacaville/parks
+    index_files: true
+  - data: vacaville_parcels.parcels
+    template: parcel
+    name: slug
+    title: address
+    dir: parcels
+    index_files: true
 
 exclude:
   - package.json
   - package-lock.json
-  - postcss.config.js
-  - tailwind.config.js
+  - tmp/
+  - test/
+  - scripts/test_feedback_page.rb
+  - docs/PARK_FEEDBACK.md
+  - scripts/test_datasets.rb
+  - docs/PRODUCT.md

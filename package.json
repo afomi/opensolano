@@ -2,18 +2,16 @@
   "name": "s3-jekyll",
   "version": "1.0.0",
   "description": "jekyll with tailwind to s3 via github actions",
-  "main": "postcss.config.js",
   "dependencies": {
-    "autoprefixer": "^10.4.14",
-    "cssnano": "^6.0.1",
-    "postcss": "^8.4.24",
-    "tailwindcss": "^3.3.2"
-  },
-  "devDependencies": {
-    "@tailwindcss/aspect-ratio": "^0.4.2"
+    "@tailwindcss/cli": "^4.1.0",
+    "@tailwindcss/typography": "^0.5.19"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:css": "npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css --watch",
+    "dev": "npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css && (npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css --watch & bundle exec jekyll serve --livereload)",
+    "build": "npx @tailwindcss/cli -i ./_css/main.css -o ./assets/css/main.css --minify && bundle exec jekyll build",
+    "test": "node --test 'test/**/*.test.js' && ruby scripts/test_datasets.rb && ruby scripts/test_feedback_page.rb"
   },
   "repository": {
     "type": "git",
@@ -24,5 +22,8 @@
   "bugs": {
     "url": "https://github.com/afomi/jekyll-with-tailwind-to-s3-via-github-actions/issues"
   },
-  "homepage": "https://github.com/afomi/jekyll-with-tailwind-to-s3-via-github-actions#readme"
+  "homepage": "https://github.com/afomi/jekyll-with-tailwind-to-s3-via-github-actions#readme",
+  "overrides": {
+    "postcss-selector-parser": "^6.1.6"
+  }
 }

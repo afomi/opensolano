@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Tailwind v4 auto-detects sources project-wide (respecting .gitignore),
+   so these @source lines are explicit documentation of where classes live,
+   not the sole scan list. Posts/pages live under collections/
+   (collections_dir), experiments under experiments/. */
+@source "../_layouts/**/*.html";
+@source "../_includes/**/*.html";
+@source "../_drafts/**/*.html";
+@source "../collections/**/*.md";
+@source "../collections/**/*.html";
+@source "../experiments/**/*.html";
+@source "../*.md";
+@source "../*.html";
+
+/* Design tokens (see docs/DESIGN.md for full system, rollout, rationale).
+   Font strategy (per user decision resolving open question):
+   - Use system defaults (no self-hosted font files, no @font-face, no web font downloads).
+   - system-ui (and platform fallbacks) is suitable and preferred: leans on web style standards / OS UI fonts.
+   - Typography is explicitly NOT a source of distinctiveness or branding. Distinctiveness comes from content, layout restraint, data presentation, and pragmatic structure (clean Swiss, utilitarian, obvious, civic-suitable).
+   - This keeps payload at zero for fonts, avoids FOUT/FOIT, ensures native rendering and accessibility.
+   - Other tokens (colors, radius, type ramp, prose) per DESIGN.md PR1/PR2; font locked early as it is safe/additive and matches current Tailwind default direction.
+*/
+@theme {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  /* (Explicit system stack for consistency with DESIGN.md; equivalent in spirit to Tailwind v4 default ui-sans-serif/system-ui. No custom assets.) */
+
+  /* Neutrals. Use as text-fg, text-fg-muted, bg-surface, border-border. */
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-surface-2: #f1f5f9;
+  --color-fg: #0f172a;
+  --color-fg-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* The one accent, teal-700, for links, primary buttons and focus. */
+  --color-accent: #0f766e;
+  --color-accent-hover: #115e59;
+  --color-accent-fg: #ffffff;
+  --color-accent-subtle: #ccfbf1;
+
+  /* Meaning, for figures and status only. */
+  --color-positive: #166534;
+  --color-negative: #991b1b;
+  --color-warning: #854d0e;
+  --color-info: #1e40af;
+
+  --shadow-subtle: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+}
+
+/* Long-form reading: a 65-character line with open leading.
+   Radius and type-size changes wait for docs/DESIGN.md PR2. */
+@utility prose-civic {
+  max-width: 65ch;
+  line-height: 1.65;
+}
+
+/* Entity references — typed inline links for civic documents.
+   Uses data-entity attribute for type identification.
+   Kramdown syntax in Markdown:
+
+     [Vallejo](/jurisdictions#vallejo){:data-entity="jurisdiction"}
+     [Vallejo City Council](/bodies/vallejo-city-council){:data-entity="body"}
+     [Solano County](/agencies/solano-county){:data-entity="agency"}
+     [Measure B](/topics/#measure-b){:data-entity="measure"}
+
+   Renders: <a href="..." data-entity="body">Vallejo City Council</a>
+   CSS targets the attribute. Portable, explicit, decoupled from URL structure. */
+
+a[data-entity] {
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 150ms ease;
+  padding-bottom: 1px;
+}
+
+a[data-entity="jurisdiction"] { border-bottom-color: #0f766e; color: #0f766e; }
+a[data-entity="body"]         { border-bottom-color: #1e40af; color: #1e40af; }
+a[data-entity="agency"]       { border-bottom-color: #475569; border-bottom-style: dashed; color: #374151; }
+a[data-entity="position"]     { border-bottom-color: #7c3aed; color: #7c3aed; }
+a[data-entity="person"]       { border-bottom-color: #0f766e; color: #0f766e; }
+a[data-entity="service"]      { border-bottom-color: #475569; border-bottom-style: dotted; color: #374151; }
+a[data-entity="project"]      { border-bottom-color: #0f766e; border-bottom-style: dotted; color: #0f766e; }
+a[data-entity="measure"]      { border-bottom-color: #854d0e; color: #854d0e; }
+a[data-entity="program"]      { border-bottom-color: #854d0e; border-bottom-style: dotted; color: #854d0e; }
+
+/* Explicit classes for metadata strip (Liquid includes, not Markdown) */
+.entity {
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 150ms ease;
+  padding-bottom: 1px;
+}
+.entity--city    { border-bottom-color: #0f766e; color: #0f766e; }
+.entity--body    { border-bottom-color: #1e40af; color: #1e40af; }
+.entity--agency  { border-bottom-color: #475569; border-bottom-style: dashed; color: #374151; }
+.entity--measure { border-bottom-color: #854d0e; color: #854d0e; }
+.entity--project { border-bottom-color: #0f766e; border-bottom-style: dotted; color: #0f766e; }
+
+/* The open.fyi badge and the civic.bot "Ask" button are too wide to share a
+   row on phones, so the badge sits above the button there. */
+@media (max-width: 639px) {
+  open-fyi-badge {
+    bottom: 84px;
+  }
+}

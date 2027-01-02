@@ -1,0 +1,75 @@
+{% assign topic = include.topic %}
+{% assign posts = site.tags[topic] %}
+{% if posts.size > 0 %}
+
+<div id="{{ topic | slugify }}-topic" class="bg-white border border-gray-200 rounded-2xl p-8 mb-12 scroll-mt-32">
+
+  <!-- Topic Info -->
+  <div class="flex flex-col bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl p-6 mb-8">
+    <!-- Topic Header -->
+    <div class="flex items-center gap-4 mb-6">
+      <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white text-xl shadow-lg">
+        {% if topic == 'energy' %}⚡
+        {% elsif topic == 'education' %}🎓
+        {% elsif topic == 'healthcare' %}🏥
+        {% elsif topic == 'transportation' %}🚌
+        {% elsif topic == 'housing' %}🏠
+        {% elsif topic == 'environment' %}🌱
+        {% elsif topic == 'economic-development' %}💼
+        {% elsif topic == 'public-safety' %}🚨
+        {% elsif topic == 'agriculture' %}🌾
+        {% elsif topic == 'infrastructure' %}🏗️
+        {% elsif topic == 'parks-recreation' %}🏞️
+        {% elsif topic == 'governance' %}🏛️
+        {% elsif topic == 'budgets' %}💰
+        {% elsif topic == 'development' %}🏘️
+        {% elsif topic == 'impact-fees' %}💵
+        {% elsif topic == 'zoning' %}📋
+        {% elsif topic == 'meetings' %}👥
+        {% elsif topic == 'elections' %}🗳️
+        {% elsif topic == 'data' %}📊
+        {% elsif topic == 'analysis' %}📈
+        {% else %}📄{% endif %}
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900">{{ topic | capitalize | replace: '-', ' ' }}</h2>
+        <span class="text-sm text-gray-600">{{ posts | size }} stor{% if posts.size != 1 %}ies{% else %}y{% endif %}</span>
+      </div>
+    </div>
+
+    <!-- Stats + Action Row -->
+    {% assign sorted_posts = posts | sort: 'date' %}
+    {% assign first_post = sorted_posts | first %}
+    {% assign latest_post = sorted_posts | last %}
+    <div class="flex flex-wrap items-center gap-4">
+      <div class="flex items-center gap-4 text-sm text-gray-600">
+        <span>First: {{ first_post.date | date: '%b %Y' }}</span>
+        <span class="text-gray-300">·</span>
+        <span>Latest: {{ latest_post.date | date: '%b %Y' }}</span>
+      </div>
+      <div class="ml-auto">
+        {% if posts.size > 1 %}
+        <a
+          href="{{ latest_post.url }}"
+          class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded-lg transition-colors shadow-sm text-sm">
+          <span>Read Latest</span>
+          <span class="ml-2">→</span>
+        </a>
+        {% else %}
+        <a
+          href="{{ latest_post.url }}"
+          class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 rounded-lg transition-colors shadow-sm text-sm">
+          <span>Read Story</span>
+          <span class="ml-2">→</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  {% include topic-timeline-vertical.html topic=topic years_back=2 %}
+
+</div>
+
+{% endif %}

@@ -1,0 +1,44 @@
+# Standard monthly garbage rate for a single home, by cart size, in dollars.
+# Senior, low-income and other discounts are left out. Each price includes the
+# recycling and organics carts. Update by hand from each source.
+# medium = 32-gallon cart; large = 95- or 96-gallon cart.
+checked_on: 2026-12-27
+cities:
+  - name: Benicia
+    hauler: Republic Services
+    medium: 42.43
+    large: 72.33
+    effective: 2026-07-01
+    source: "https://ci.benicia.ca.us/index.asp?DE=0AE07AED-79F2-45BF-A245-A4B96204556A&SEC=062081F8-224D-4655-986F-278EBB6E3DF2&Type=B_BASIC"
+  - name: Dixon
+    hauler: Recology
+    medium: 33.89
+    large: 38.30
+    effective: 2026-10-01
+    source: "https://www.recology.com/recology-dixon/your-three-carts-rates/"
+  - name: Fairfield # its 2026 rate sheet hasn't been read yet
+    hauler: Republic Services
+    source: "https://www.fairfield.ca.gov/government/city-departments/public-works/solid-waste-and-recycling/residential-services"
+  - name: Rio Vista
+    hauler: Mt. Diablo Resource Recovery
+    medium: 51.97
+    large: 68.20
+    effective: 2026-09-01
+    source: "https://mdrr.com/wp-content/uploads/Rio_Vista-Residential_Rates090126.pdf"
+  - name: Suisun City # no 32-gallon cart; Recology takes over 2027-07-01
+    hauler: Republic Services
+    large: 51.21
+    effective: 2026-01-01
+    source: "https://www.suisun.com/News-articles/Solid-Waste-Service-Recology-as-of-7127-Community-Meetings-716"
+  - name: Vacaville
+    hauler: Recology
+    medium: 33.51
+    large: 37.90
+    effective: 2026-01-01
+    source: "https://www.recology.com/recology-vacaville-solano/your-three-carts/"
+  - name: Vallejo
+    hauler: Recology
+    medium: 50.56
+    large: 113.49
+    effective: 2026-01-01
+    source: "https://www.recology.com/recology-vallejo/residential-rates/"

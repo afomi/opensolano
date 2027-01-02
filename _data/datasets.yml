@@ -1,0 +1,93 @@
+# The data OpenSolano publishes, listed on /datasets/.
+# page          where it appears on this site
+# file          the data file in the repository
+# covers        the period the figures describe
+# last_updated  when we last took the figures from the source
+# sources       every source, by name and link; scripts/test_datasets.rb checks the fields
+
+- id: per-resident
+  title: "Seven cities per resident"
+  description: "What each Solano city spends, collects in property tax and maintains in roads for every resident. The page also compares monthly garbage rates and lists each hauler's rate sheet."
+  page: /per-resident/
+  file: _data/per_resident.json
+  covers: "FY 2024-25; property tax rates for 2026-27"
+  last_updated: 2026-12-27
+  sources:
+    - name: "State Controller: city expenditures"
+      url: https://bythenumbers.sco.ca.gov/d/ju3w-4gxp
+    - name: "State Controller: city revenues"
+      url: https://bythenumbers.sco.ca.gov/d/rrtv-rsj9
+    - name: "Solano County: tax rates by city"
+      url: https://content.solanocounty.gov/sites/default/files/2026-10/General_Tax_Rates_by_City_2627.pdf
+    - name: "MTC: pavement condition and lane miles"
+      url: https://mtc.ca.gov/digital-library/5099739-pavement-condition-index-pci-bay-area-jurisdictions-2024
+
+- id: solano-county-budget-flow
+  title: "Solano County budget flow"
+  description: "Where the county's governmental funds come from and which functions they pay for, line by line."
+  page: /experiments/budget-flow-solano-county
+  file: _data/budget_flows.yml
+  covers: "FY 2026-27 Recommended Budget"
+  last_updated: 2026-07-22
+  sources:
+    - name: "Solano County: budget documents"
+      url: https://www.solanocounty.gov/government/county-administrators-office/financial-documents/budget-documents
+
+- id: vacaville-budget-flow
+  title: "Vacaville budget flow"
+  description: "Vacaville's money in three views: the General Fund, all funds, and audited actuals."
+  page: /experiments/budget-flow
+  file: _data/budget_flows.yml
+  covers: "FY 2025-26 budget; FY 2023-24 actuals"
+  last_updated: 2026-07-22
+  sources:
+    - name: "City of Vacaville: Finance Department"
+      url: https://www.cityofvacaville.gov/government/finance
+
+- id: city-budget-comparison
+  title: "City budget comparison"
+  description: "General fund revenue and spending for Fairfield, Vallejo and Vacaville, side by side."
+  page: /public-funds/
+  file: _data/budgets.yml
+  covers: "FY 2024-25"
+  last_updated: 2026-03-12
+  sources:
+    - name: "City of Fairfield: Finance"
+      url: https://www.fairfield.ca.gov/government/departments/finance
+    - name: "City of Vallejo: budget"
+      url: https://www.vallejo.gov/our_city/departments_divisions/finance_department/budget
+    - name: "City of Vacaville: Finance Department"
+      url: https://www.cityofvacaville.gov/government/finance
+
+- id: vacaville-checkbook
+  title: "Vacaville checkbook"
+  description: "24,294 payment lines, searchable by vendor and by fund."
+  page: /public-funds/checkbook/
+  file: assets/data/checkbook_data_2026-04-08.csv
+  covers: "Payments in the April 8, 2026 export"
+  last_updated: 2026-04-08
+  sources:
+    - name: "City of Vacaville: open spending portal"
+      url: https://cityofvacaville-ca.spending.socrata.com/
+
+- id: vacaville-parks-spending
+  title: "Vacaville parks spending"
+  description: "What Vacaville budgets for its parks, per park and per acre."
+  page: /parks-spending/
+  file: _data/parks_metrics.yml
+  covers: "FY 2025-26 budget"
+  last_updated: 2026-06-07
+  sources:
+    - name: "City of Vacaville: Finance Department"
+      url: https://www.cityofvacaville.gov/government/finance
+
+- id: vacaville-neighborhood-associations
+  title: "Vacaville neighborhood associations"
+  description: "The names and boundaries of Vacaville's 23 registered neighborhood associations."
+  page: /cities/vacaville/neighborhood-associations/
+  file: _data/vacaville_vna.yml
+  covers: "Associations registered as of August 5, 2026"
+  last_updated: 2026-08-05
+  sources:
+    - name: "City of Vacaville: public GIS layer"
+      url: https://services3.arcgis.com/ceLnGXX8aWBjc5h0/arcgis/rest/services/Neighborhood_Association_Public_View/FeatureServer/0

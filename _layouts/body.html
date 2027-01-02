@@ -6,9 +6,16 @@
     <title>{{ page.title }} - {{ site.title }}</title>
     <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}">
     <script src="/assets/js/jquery.min.js"></script>
+    {% include gtm.html %}
   </head>
   <body>
     Agency pages
     {{ content }}
+    <script
+      async
+      src="https://open.fyi/embed.js"
+      data-token="QV0ApaHSHJEZGA-QF6XtfDE-ZDIG647B"
+      data-position="bottom-left"
+    ></script>
   </body>
 </html>
