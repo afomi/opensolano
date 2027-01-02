@@ -14,7 +14,7 @@
 @source "../*.md";
 @source "../*.html";
 
-/* Design tokens (see DESIGN.md for full system, rollout, rationale).
+/* Design tokens (see docs/DESIGN.md for full system, rollout, rationale).
    Font strategy (per user decision resolving open question):
    - Use system defaults (no self-hosted font files, no @font-face, no web font downloads).
    - system-ui (and platform fallbacks) is suitable and preferred: leans on web style standards / OS UI fonts.
@@ -25,6 +25,36 @@
 @theme {
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   /* (Explicit system stack for consistency with DESIGN.md; equivalent in spirit to Tailwind v4 default ui-sans-serif/system-ui. No custom assets.) */
+
+  /* Neutrals. Use as text-fg, text-fg-muted, bg-surface, border-border. */
+  --color-bg: #ffffff;
+  --color-surface: #f8fafc;
+  --color-surface-2: #f1f5f9;
+  --color-fg: #0f172a;
+  --color-fg-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* The one accent, teal-700, for links, primary buttons and focus. */
+  --color-accent: #0f766e;
+  --color-accent-hover: #115e59;
+  --color-accent-fg: #ffffff;
+  --color-accent-subtle: #ccfbf1;
+
+  /* Meaning, for figures and status only. */
+  --color-positive: #166534;
+  --color-negative: #991b1b;
+  --color-warning: #854d0e;
+  --color-info: #1e40af;
+
+  --shadow-subtle: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+}
+
+/* Long-form reading: a 65-character line with open leading.
+   Radius and type-size changes wait for docs/DESIGN.md PR2. */
+@utility prose-civic {
+  max-width: 65ch;
+  line-height: 1.65;
 }
 
 /* Entity references — typed inline links for civic documents.
