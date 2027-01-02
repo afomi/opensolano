@@ -2,7 +2,7 @@
 layout: post
 title: "Building Digital Capacity in Solano County: Data Visualization for Civic Understanding"
 date: 2024-09-05
-author: maria_santos
+author: ryan_wold
 tags:
   - digital capacity
   - data visualization
