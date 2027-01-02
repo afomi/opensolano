@@ -97,15 +97,15 @@ Drag the slider to see how the recirculation coefficient changes the effective f
 
   <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
     <div class="rounded-lg bg-white border border-gray-200 p-4">
-      <div class="text-xs uppercase tracking-wide text-gray-500">Headline tax rate</div>
+      <div class="text-xs text-gray-500">Headline tax rate</div>
       <div class="mt-1 text-2xl font-bold text-gray-900">25%</div>
     </div>
     <div class="rounded-lg bg-white border border-gray-200 p-4">
-      <div class="text-xs uppercase tracking-wide text-gray-500">Effective outflow</div>
+      <div class="text-xs text-gray-500">Effective outflow</div>
       <div id="effective-rate" class="mt-1 text-2xl font-bold text-amber-700">25.0%</div>
     </div>
     <div class="rounded-lg bg-white border border-gray-200 p-4">
-      <div class="text-xs uppercase tracking-wide text-gray-500">Returns via wage pool</div>
+      <div class="text-xs text-gray-500">Returns via wage pool</div>
       <div id="return-rate" class="mt-1 text-2xl font-bold text-emerald-600">0.0%</div>
     </div>
   </div>

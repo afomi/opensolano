@@ -9,7 +9,7 @@ title: Blog Post
     <!-- Article Header -->
     <div class="mb-8">
       <div class="flex items-center gap-x-4 text-xs">
-        <time datetime="{{ page.date | date: "%Y-%m-%d" }}" class="text-[11px] uppercase tracking-wide text-gray-500">
+        <time datetime="{{ page.date | date: "%Y-%m-%d" }}" class="text-[11px] text-gray-500">
           {{ page.date | date: "%b %-d, %Y" }}
         </time>
       </div>
@@ -77,7 +77,7 @@ title: Blog Post
         >
       </div>
       {% if page.image_caption %}
-      <figcaption class="mt-2 px-4 sm:px-8 text-[11px] uppercase tracking-wide text-gray-500">
+      <figcaption class="mt-2 px-4 sm:px-8 text-[11px] text-gray-500">
         {{ page.image_caption }}
       </figcaption>
       {% endif %}

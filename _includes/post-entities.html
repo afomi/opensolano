@@ -7,7 +7,7 @@
 
     {% if page.entities.cities and page.entities.cities.size > 0 %}
     <dl class="flex items-baseline gap-x-2">
-      <dt class="text-[11px] uppercase tracking-wide text-gray-500 font-medium shrink-0">Jurisdictions</dt>
+      <dt class="text-[11px] text-gray-500 font-medium shrink-0">Jurisdictions</dt>
       <dd class="flex flex-wrap gap-x-2 gap-y-1">
         {% for slug in page.entities.cities %}
           {% assign city = site.data.solano_cities.cities | where: "slug", slug | first %}
@@ -24,7 +24,7 @@
 
     {% if page.entities.bodies and page.entities.bodies.size > 0 %}
     <dl class="flex items-baseline gap-x-2">
-      <dt class="text-[11px] uppercase tracking-wide text-gray-500 font-medium shrink-0">Bodies</dt>
+      <dt class="text-[11px] text-gray-500 font-medium shrink-0">Bodies</dt>
       <dd class="flex flex-wrap gap-x-2 gap-y-1">
         {% for slug in page.entities.bodies %}
           {% assign body_item = site.bodies | where: "slug", slug | first %}
@@ -41,7 +41,7 @@
 
     {% if page.entities.agencies and page.entities.agencies.size > 0 %}
     <dl class="flex items-baseline gap-x-2">
-      <dt class="text-[11px] uppercase tracking-wide text-gray-500 font-medium shrink-0">Agencies</dt>
+      <dt class="text-[11px] text-gray-500 font-medium shrink-0">Agencies</dt>
       <dd class="flex flex-wrap gap-x-2 gap-y-1">
         {% for slug in page.entities.agencies %}
           {% assign agency_item = site.agencies | where: "slug", slug | first %}
@@ -58,7 +58,7 @@
 
     {% if page.entities.measures and page.entities.measures.size > 0 %}
     <dl class="flex items-baseline gap-x-2">
-      <dt class="text-[11px] uppercase tracking-wide text-gray-500 font-medium shrink-0">Measures</dt>
+      <dt class="text-[11px] text-gray-500 font-medium shrink-0">Measures</dt>
       <dd class="flex flex-wrap gap-x-2 gap-y-1">
         {% for slug in page.entities.measures %}
           {% assign measure = site.data.entities.measures[slug] %}
