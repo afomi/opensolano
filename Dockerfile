@@ -28,7 +28,7 @@ ENV JEKYLL_ENV=production NODE_ENV=production
 RUN npm run build
 
 ## Runtime stage: nginx serving the static site with HTTP Basic Auth
-FROM nginx:1.29-alpine
+FROM nginx:1.31-alpine
 
 RUN apk add --no-cache bash openssl
 
