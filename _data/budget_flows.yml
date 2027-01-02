@@ -1262,3 +1262,241 @@ jurisdictions:
       - name: Cordelia Library
         amount: 15000
         group: transfers-out
+
+  - slug: dixon
+    name: City of Dixon
+    fund: General Fund (fund 100)
+    fiscal_year: FY2026-27
+    population: 21116
+    hub_label: General Fund
+    total_official: 36876027
+    source:
+      title: City of Dixon FY 2026-2027 Adopted Budget
+      publisher: City of Dixon Finance Department
+      url: https://www.cityofdixonca.gov/budget
+      document_url: https://www.cityofdixonca.gov/media/Finance/FY27%20Adopted%20Budget-Final.pdf
+      pages: >-
+        General Fund by department (p. 3); revenue and transfers (pp. 4-5);
+        fund balances (p. i-17); five-year projection (p. i-23); budget
+        message (pp. i-1 to i-6). Population is the Census Bureau's 2025
+        figure, printed in the community profile (p. 272).
+      basis: FY 2027 Budget column, adopted
+      retrieved: "2027-01-01"
+      notes: >-
+        Revenue lines add up to the printed $33,301,161, transfers in to
+        $2,222,079 and spending to $36,876,027. The $1,352,787 between them
+        is drawn from reserves. The five-year projection (p. i-23) also
+        counts a separate Contingency fund, so its revenue is $46,000
+        higher. Page i-11 prints the park, street and storm drain amounts
+        beside the wrong names; we use page 3, which matches each
+        department's own page.
+
+    groups:
+      - key: taxes
+        label: Taxes
+        side: revenue
+      - key: fees
+        label: Fees and permits
+        side: revenue
+      - key: other-revenue
+        label: Other revenue
+        side: revenue
+      - key: transfers-reserves
+        label: Transfers & reserves
+        side: revenue
+        neutral: true
+      - key: public-safety
+        label: Public safety
+        side: spending
+      - key: administration
+        label: Administration
+        side: spending
+      - key: community
+        label: Parks, streets and recreation
+        side: spending
+      - key: development
+        label: Development services
+        side: spending
+      - key: non-departmental
+        label: Non-departmental
+        side: spending
+        direct: true
+      - key: transfers-out
+        label: Transfers to other funds
+        side: spending
+        neutral: true
+
+    flows:
+      # ---- Revenue (pp. 4-5)
+      - name: Sales tax
+        amount: 11094000
+        group: taxes
+      - name: Property tax
+        amount: 7612007
+        group: taxes
+      - name: Additional 1% sales tax
+        amount: 5254000
+        group: taxes
+        note: >-
+          A local sales tax that took effect in April 2025 (p. i-3).
+      - name: Property tax in lieu of VLF
+        amount: 2953113
+        group: taxes
+        note: >-
+          Printed as "VLF/ERAF Swap" (p. 4).
+      - name: Franchise taxes
+        amount: 995400
+        group: taxes
+        note: >-
+          Garbage, gas and electric, cable and phone.
+      - name: Hotel tax (transient occupancy)
+        amount: 430000
+        group: taxes
+      - name: Other taxes
+        amount: 392300
+        group: taxes
+        note: >-
+          Business licenses, public safety sales tax and property
+          transfer tax.
+      - name: Fire fees and contracts
+        amount: 1374888
+        group: fees
+        note: >-
+          Includes $798,280 for fire service under contract.
+      - name: Building and planning fees
+        amount: 1240543
+        group: fees
+      - name: Administrative fees
+        amount: 245100
+        group: fees
+      - name: Encroachment inspections
+        amount: 245000
+        group: fees
+      - name: Recreation and pool fees
+        amount: 155500
+        group: fees
+      - name: Planning agreements
+        amount: 150000
+        group: fees
+      - name: Police fees and fines
+        amount: 131100
+        group: fees
+      - name: Other permits
+        amount: 66280
+        group: fees
+        note: >-
+          Includes dog licenses and garage sale permits.
+      - name: Insurance refunds
+        amount: 429923
+        group: other-revenue
+        note: >-
+          Workers' compensation and liability insurance.
+      - name: Interest
+        amount: 329460
+        group: other-revenue
+      - name: Leases
+        amount: 145497
+        group: other-revenue
+      - name: Miscellaneous
+        amount: 57050
+        group: other-revenue
+
+      # ---- Reserves (p. i-17) and transfers in (p. 5)
+      - name: Drawn from reserves
+        amount: 1352787
+        group: transfers-reserves
+        note: >-
+          Estimated fund balance goes from $13,794,998 to
+          $12,442,211 (p. i-17).
+      - name: From sewer funds
+        amount: 655763
+        group: transfers-reserves
+        note: >-
+          These transfers pay for the General Fund's administrative
+          support of other funds (p. i-4).
+      - name: From the Public Benefit Fund
+        amount: 581682
+        group: transfers-reserves
+        note: >-
+          Helps pay for public safety staff (p. i-4).
+      - name: From water funds
+        amount: 320734
+        group: transfers-reserves
+      - name: From the gas tax fund
+        amount: 316933
+        group: transfers-reserves
+      - name: From other funds
+        amount: 204219
+        group: transfers-reserves
+        note: >-
+          Twenty-one smaller transfers.
+      - name: From transit
+        amount: 142748
+        group: transfers-reserves
+
+      # ---- Spending by department (p. 3)
+      - name: Police
+        amount: 10982689
+        group: public-safety
+      - name: Fire
+        amount: 8270546
+        group: public-safety
+      - name: Finance
+        amount: 2238254
+        group: administration
+      - name: Insurance
+        amount: 1648934
+        group: administration
+      - name: City Manager
+        amount: 1506654
+        group: administration
+      - name: City Clerk
+        amount: 794327
+        group: administration
+      - name: Human Resources
+        amount: 793500
+        group: administration
+      - name: Information Technology
+        amount: 726267
+        group: administration
+      - name: City Attorney
+        amount: 550000
+        group: administration
+      - name: City Council
+        amount: 237323
+        group: administration
+      - name: Parks and buildings
+        amount: 3140488
+        group: community
+      - name: Street maintenance
+        amount: 1087549
+        group: community
+      - name: Recreation
+        amount: 994770
+        group: community
+      - name: Storm drains
+        amount: 553252
+        group: community
+      - name: Senior and multi-use center
+        amount: 226172
+        group: community
+      - name: Community Development
+        amount: 1470985
+        group: development
+      - name: Engineering
+        amount: 1106708
+        group: development
+      - name: Non-departmental costs
+        amount: 299498
+        group: non-departmental
+        note: >-
+          Solar panel lease, county charges, consultants and card
+          fees (p. 6).
+
+      # ---- Transfers out (p. 5)
+      - name: Lighting and landscape districts
+        amount: 241111
+        group: transfers-out
+      - name: Transit
+        amount: 7000
+        group: transfers-out

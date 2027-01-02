@@ -1,0 +1,162 @@
+---
+layout: default
+title: "Budget Flow: Dixon General Fund FY2026-27"
+description: "Where Dixon's $36.9 million General Fund comes from and where it goes, from the city's adopted FY2026-27 budget, including its 1% local sales tax."
+permalink: /experiments/budget-flow-dixon
+---
+
+<!-- Dixon lens of the budget-flow series.
+     Data and page references: _data/budget_flows.yml, slug dixon. -->
+{% include budget-flow-page-styles.html %}
+
+<main
+  class="page">
+  <div
+    class="inner">
+
+    <div
+      class="eyebrow">
+      OpenSolano / Experiments
+    </div>
+    <h1>Where Dixon's Money Flows</h1>
+    <p
+      class="sub">
+      Dixon's General Fund for FY2026-27, from each tax and fee to the departments it pays for.
+      The figures come from the city's adopted budget.
+    </p>
+
+    {% include budget-flow-lens-nav.html active="dixon" %}
+
+    <div
+      class="stats">
+      <div
+        class="stat">
+        <div
+          class="k">General Fund spending</div>
+        <div
+          class="v">$36.9M</div>
+        <div
+          class="n">Adopted FY2026-27, including transfers out</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Revenue</div>
+        <div
+          class="v">$35.5M</div>
+        <div
+          class="n">$33.3M + $2.2M from other funds</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Drawn from reserves</div>
+        <div
+          class="v">$1.4M</div>
+        <div
+          class="n">Covers spending above revenue</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Public safety share</div>
+        <div
+          class="v">52.2%</div>
+        <div
+          class="n">Police + Fire, $19.3M</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Per resident</div>
+        <div
+          class="v">$1,746</div>
+        <div
+          class="n">Spending &divide; 21,116 population (Census, 2025)</div>
+      </div>
+    </div>
+
+    <div
+      class="card">
+      {% include budget-flow-sankey.html jurisdiction="dixon" %}
+    </div>
+
+    <div
+      class="prose">
+      <h2>How to read this</h2>
+      <p>
+        Money flows left to right: where it comes from, the General Fund in the middle, and where it goes.
+        Wider ribbons mean more dollars.
+        The table under the diagram lists every line.
+      </p>
+      <p>
+        Sales taxes bring in $16.3 million: $11.1 million from the city's share of the regular sales tax, and $5.3 million from an additional 1% tax.
+        Property tax brings in $7.6 million.
+        Police and Fire account for $19.3 million of spending.
+      </p>
+
+      <h2>What the 1% sales tax changed</h2>
+      <p>
+        Dixon's additional 1% sales tax took effect in April 2025.
+        This year it brings in $5.3 million, about 15% of the General Fund's revenue and transfers.
+      </p>
+      <ul>
+        <li>
+          The city says the tax brought its revenue and spending much closer together.
+        </li>
+        <li>
+          Spending is still $1.4 million more than revenue this year, and reserves cover the difference.
+          About $0.8 million of spending is for one-time items and equipment.
+        </li>
+        <li>
+          The fund balance goes from an estimated $13.8 million to $12.4 million over the year.
+        </li>
+        <li>
+          The city's forecast has reserves at 18% of spending in FY2029-30, down from 40% this year.
+          Its policy sets a minimum between 5% and 15%.
+        </li>
+      </ul>
+
+      <h2>Methodology &amp; sources</h2>
+      <p>
+        All figures come from the <strong>City of Dixon FY 2026-2027 Adopted Budget</strong>
+        (<a href="https://www.cityofdixonca.gov/budget">budget page</a>,
+        <a href="https://www.cityofdixonca.gov/media/Finance/FY27%20Adopted%20Budget-Final.pdf">65 MB PDF</a>):
+        spending by department (p. 3), revenue and transfers (pp. 4-5), fund balances (p. i-17) and the five-year projection (p. i-23).
+        The population is the Census Bureau's 2025 figure, as the budget prints it (p. 272).
+      </p>
+      <p>
+        The two sides match to the dollar:
+        $33,301,161 revenue + $2,222,079 transfers in + $1,352,787 from reserves = $36,876,027 spending.
+      </p>
+      <ul>
+        <li>
+          <strong>We grouped the smaller revenue lines.</strong>
+          The budget lists 60 revenue accounts, and we combined the ones of the same kind.
+        </li>
+        <li>
+          <strong>Transfers count on both sides.</strong>
+          Other funds pay the General Fund $2.2 million, mostly for administrative support, and it sends $0.2 million to lighting districts and transit.
+        </li>
+        <li>
+          <strong>Two pages name departments differently.</strong>
+          Page i-11 lists the park, street and storm drain amounts beside different names than page 3 does.
+          We use page 3, which matches each department's own page.
+        </li>
+        <li>
+          <strong>General Fund only.</strong>
+          Water, sewer, transit, capital projects and the city's smaller reserve funds are separate.
+        </li>
+      </ul>
+    </div>
+
+    <div
+      class="footnote">
+      This is the adopted budget, so actual spending will differ.
+      The data lives in
+      <a href="https://github.com/afomi/opensolano">the site repository</a> (<code>_data/budget_flows.yml</code>).
+      Questions or corrections: <a href="mailto:ryan@civic.studio">ryan@civic.studio</a>.
+    </div>
+
+  </div>
+</main>

@@ -10,6 +10,7 @@ errors << "no budget flows listed" if flows.empty?
 # Spending lines that add up to the official total, where the entry has one.
 spending_total = {
   "solano-county" => ->(_line) { true },
+  "dixon" => ->(_line) { true },
   "fairfield" => ->(_line) { true },
   "vallejo" => ->(line) { line["group"] != "kept" }
 }

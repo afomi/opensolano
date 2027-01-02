@@ -35,6 +35,17 @@
     - name: "Solano County: June 2026 Supplemental Budget"
       url: https://content.solanocounty.gov/sites/default/files/2026-06/FY2026-27_Supplemental_Budget.pdf
 
+- id: dixon-budget-flow
+  title: "Dixon budget flow"
+  description: "Where Dixon's General Fund comes from and where it goes, including its newer 1% sales tax."
+  page: /experiments/budget-flow-dixon
+  file: _data/budget_flows.yml
+  covers: "FY 2026-27 Adopted Budget"
+  last_updated: 2027-01-01
+  sources:
+    - name: "City of Dixon: budget"
+      url: https://www.cityofdixonca.gov/budget
+
 - id: fairfield-budget-flow
   title: "Fairfield budget flow"
   description: "Where Fairfield's General Fund comes from and where it goes, including Measure P and reserves."

@@ -159,7 +159,9 @@
   var INK = '#0b0b0b';
   var INK_SECONDARY = '#52514e';
   var SURFACE = '#fcfcfb';
-  var AGG_THRESHOLD = 2500000; // diagram-only aggregation; table shows all lines
+  // Diagram-only aggregation; the table shows all lines. Smaller budgets get a lower cutoff.
+  var AGG_MAX = 2500000;
+  var AGG_SHARE = 0.016;
 
   var groupColor = {};
   var slotIdx = 0;
@@ -195,6 +197,8 @@
       }
     });
 
+    var aggThreshold = Math.min(AGG_MAX, gross * AGG_SHARE);
+
     var hub = addNode({ name: DATA.hub_label, kind: 'hub', color: NEUTRAL, exact: gross });
 
     DATA.groups.forEach(function (g) {
@@ -223,8 +227,8 @@
       var gi = addNode({ name: g.label, kind: 'group', side: g.side, color: groupColor[g.key], exact: total, pct: total / gross });
 
       // Aggregate small lines (only when 2+ fall under the threshold).
-      var small = items.filter(function (f) { return f.amount < AGG_THRESHOLD; });
-      var shown = items.filter(function (f) { return f.amount >= AGG_THRESHOLD; });
+      var small = items.filter(function (f) { return f.amount < aggThreshold; });
+      var shown = items.filter(function (f) { return f.amount >= aggThreshold; });
       if (small.length >= 2) {
         shown.push({
           name: small.length + ' smaller lines',
