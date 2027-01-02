@@ -1,77 +1,89 @@
 ---
 layout: post
-title: "FY2025 Budget Comparison: Fairfield, Vallejo, and Vacaville"
+title: "City Budget Comparison: Vallejo and Vacaville, FY 2023-24"
 date: 2026-03-12
 author: ryan_wold
 tags:
   - budgets
   - transparency
   - municipal finance
-  - fairfield
   - vallejo
   - vacaville
 ---
 
-How do Solano County's three largest cities allocate their general fund dollars? We compiled FY2024-25 adopted budget data for Fairfield, Vallejo, and Vacaville to make side-by-side comparison possible.
+*Corrected January 1, 2027.
+The first version used figures we could not match to the cities' documents.
+This version uses actual results for fiscal year 2023-24, the latest year both cities publish them, and some conclusions changed.
+Fairfield will return once its figures are checked.*
+
+How do two of Solano County's largest cities use their general fund dollars?
+We compared what Vallejo and Vacaville actually received and spent in fiscal year 2023-24.
 
 ## The Big Picture
 
-All three cities share a common pattern: **public safety dominates general fund spending**, consuming roughly half of every discretionary dollar. Beyond that, the similarities start to diverge.
+In both cities, **police and fire take more than half of general fund spending**.
+Beyond that, the two cities start to differ.
 
-| City | Population | General Fund Revenue | General Fund Expenditure | Balance |
+| City | Population | General Fund Revenue | General Fund Spending | Difference |
 |------|-----------|---------------------|-------------------------|---------|
-| Fairfield | 119,881 | $168.2M | $165.8M | +$2.4M |
-| Vallejo | 121,692 | $152.7M | $158.3M | -$5.6M |
-| Vacaville | 103,590 | $131.4M | $128.9M | +$2.5M |
+| Vallejo | 123,287 | $163.0M | $156.6M | +$6.4M |
+| Vacaville | 102,173 | $140.5M | $147.2M | -$6.7M |
 
-Vallejo is the only city spending more than it takes in from its general fund — a structural deficit that reflects ongoing fiscal pressures from its 2008 bankruptcy recovery and pension obligations.
+Vallejo took in more than it spent that year.
+Its revenue included $8.3 million in one-time federal recovery money, and without it spending would have been about $1.9 million higher than revenue.
+Vacaville spent $6.7 million more than it took in, counting transfers to and from other city funds.
+
+One year is a snapshot, so these figures alone don't show whether either city has a lasting gap.
 
 ## Where the Money Goes
 
-Public safety (police and fire) is the largest category for all three cities, but the shares differ:
+Police and fire are the two largest departments in both cities:
 
-- **Vallejo: 51.9%** of general fund to public safety — the highest share, driven in part by consent decree requirements and post-bankruptcy staffing rebuilds
-- **Fairfield: 47.3%** — mid-range, reflecting a larger city footprint with more balanced service demands
-- **Vacaville: 47.9%** — similar to Fairfield despite a smaller population
+- **Vacaville: 62.6%** of general fund spending, or $92.1 million
+- **Vallejo: 56.8%**, or $89.0 million, with Measure P spending listed separately
 
-The implication: when residents ask "why can't the city fix the roads / open the pool / hire more code enforcement," the answer is often that half the budget is already committed before those conversations begin.
+When residents ask about roads, pools or code enforcement, this is useful context: those services share the part of the budget that remains.
 
 ## Where the Money Comes From
 
-Sales tax is the top revenue source for all three cities, but reliance varies:
+Each city has a base sales tax, plus sales taxes its own voters approved.
+Together they bring in about 36% of revenue in both cities:
 
-- **Vacaville: 34.4%** from sales tax — highest dependence, reflecting its role as a regional retail center
-- **Fairfield: 31.1%** — also retail-dependent, with Travis Air Force Base driving commercial activity
-- **Vallejo: 28.9%** — lower base sales tax share, supplemented by Measure B (a voter-approved sales tax add-on generating $15.2M)
+- **Vacaville: 35.9%**, with $27.9 million from the base sales tax and $22.6 million from Measure M
+- **Vallejo: 35.7%**, with $19.8 million from the base sales tax, $20.6 million from Measure B (made permanent by voters as Measure V) and $17.8 million from Measure P
 
-Property tax is the second-largest source everywhere, ranging from 24.9% (Fairfield) to 25.3% (Vallejo). This relative uniformity makes sense — Proposition 13 constrains property tax growth statewide.
+Property tax brings in 27.7% of Vacaville's revenue and 23.1% of Vallejo's.
+Proposition 13 limits how quickly property taxes can grow statewide.
 
-## Revenue Per Capita
+## Per Resident
 
-Normalizing for population reveals meaningful differences:
+Dividing by population makes the two cities easier to compare:
 
-| City | Revenue per Capita | Expenditure per Capita |
+| City | Revenue per Resident | Spending per Resident |
 |------|-------------------|----------------------|
-| Fairfield | $1,403 | $1,383 |
-| Vallejo | $1,255 | $1,301 |
-| Vacaville | $1,268 | $1,244 |
+| Vallejo | $1,322 | $1,270 |
+| Vacaville | $1,375 | $1,441 |
 
-Fairfield collects and spends the most per resident. Vallejo collects the least but spends more than it takes in — a gap that must be closed through growth, cuts, or new revenue measures.
+Vacaville received and spent more per resident than Vallejo that year.
 
 ## What This Data Doesn't Show
 
-Budget documents tell you what a city *plans* to spend, not what it *actually* spends. Actual expenditures often differ from adopted budgets due to mid-year adjustments, unfilled positions, and unexpected costs. The Annual Comprehensive Financial Reports (ACFRs), published after the fiscal year ends, provide the true accounting.
+These are general fund figures from each city's budget book.
+Each city groups its departments and transfers in its own way, so small differences may come from bookkeeping.
+Vacaville's audited report, for example, counts some items differently and shows its general fund balance falling by $2.5 million that year.
 
-This comparison also excludes:
-- **Pension obligations**: CalPERS unfunded liabilities are an additional cost pressure not fully visible in annual budget documents
-- **Capital budgets**: Infrastructure investments funded through bonds, grants, and special funds
-- **Enterprise funds**: Water, sewer, and other services that operate on fee revenue rather than general fund dollars
-- **Special districts**: Fire protection, transit, and other services provided by entities outside city government
+This comparison also leaves out:
+
+- **Unfunded pension costs**: what each city still owes toward future retirement benefits
+- **Capital budgets**: infrastructure paid for through bonds, grants and special funds
+- **Enterprise funds**: water, sewer and other services that run on fees
+- **Special districts**: services provided by entities outside city government
 
 ## What Comes Next
 
-We plan to add budget data for Benicia, Dixon, Suisun City, and Rio Vista as those cities publish their FY2025 adopted budgets. We're also building a [Public Funds Tracker](/public-funds/) that will make this data interactive and include historical trends.
+We plan to add Fairfield, Benicia, Dixon, Suisun City and Rio Vista as we check each city's published figures.
+The [Public Funds page](/public-funds/) shows this comparison line by line, with the document and page for each figure.
 
-If you have access to budget documents we're missing, or if you spot an error in this data, please [let us know](mailto:ryan@civic.studio?subject=Budget Data Feedback).
+If you have a budget document we're missing, or if you spot an error, please [let us know](mailto:ryan@civic.studio?subject=Budget%20Data%20Feedback).
 
-*Data sourced from adopted budget documents published by each city's finance department. Population figures from California Department of Finance 2025 estimates. See the [datasets page](/public-funds/) for more detail on methodology and sources.*
+*Sources: City of Vallejo FY 2026-2027 Adopted Budget, pages 24, 68 and 85. City of Vacaville FY2025-26 Final Budget Document, pages 9, 13 and 181. Vacaville Annual Comprehensive Financial Report for 2023-24, page 109.*
