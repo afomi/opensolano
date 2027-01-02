@@ -58,11 +58,34 @@
   }
 }
 
-/* Long-form reading: a 65-character line with open leading.
-   Radius and type-size changes wait for docs/DESIGN.md PR2. */
+/* Long-form reading: open leading and about 65 characters a line.
+   One ch is the width of a zero, wider than an average letter, so 56ch of the
+   system font holds about 65 characters.
+   Only running text is held to the measure. Tables, diagrams and images are
+   other elements, and use the full width of the column. */
+@theme {
+  --container-measure: 56ch;
+}
+
 @utility prose-civic {
-  max-width: 65ch;
+  max-width: none;
   line-height: 1.65;
+  overflow-wrap: break-word;
+  --tw-prose-headings: var(--color-fg);
+  --tw-prose-bold: var(--color-fg);
+  --tw-prose-links: var(--color-accent);
+
+  & > :where(p, ul, ol, dl, blockquote) {
+    max-width: var(--container-measure);
+  }
+}
+
+/* The line-item table under a budget flow diagram scrolls in its own box. */
+.bfs-table-details {
+  overflow-x: auto;
+}
+.bfs-table-details > summary:focus-visible {
+  outline-offset: -2px;
 }
 
 /* Entity references — typed inline links for civic documents.
