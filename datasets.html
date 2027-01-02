@@ -1,0 +1,96 @@
+---
+layout: default
+title: "Datasets: What We Publish and Where It Comes From"
+description: "Every dataset OpenSolano publishes about Solano County, with its official source, the period it covers and when it was last updated."
+permalink: /datasets/
+---
+
+<main
+  class="mx-auto max-w-7xl px-6 pt-28 pb-16 lg:px-8">
+  <h1
+    class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+    Datasets
+  </h1>
+  <p
+    class="mt-4 max-w-prose text-lg text-fg-muted">
+    Here is the data behind this site, with a link to each official source.
+    Use it, check it, and tell us when something looks wrong.
+  </p>
+
+  <div
+    class="mt-10 divide-y divide-border border-y border-border">
+    {% for d in site.data.datasets %}
+    <section
+      id="{{ d.id }}"
+      class="grid gap-6 py-8 lg:grid-cols-2">
+      <div>
+        <h2
+          class="text-xl font-semibold">
+          <a
+            href="{{ d.page }}"
+            class="text-accent underline hover:text-accent-hover">{{ d.title }}</a>
+        </h2>
+        <p
+          class="mt-2 max-w-prose text-fg-muted">
+          {{ d.description }}
+        </p>
+      </div>
+      <dl
+        class="grid grid-cols-3 gap-x-4 gap-y-2 text-sm">
+        <dt
+          class="text-fg-muted">
+          Covers
+        </dt>
+        <dd
+          class="col-span-2 text-fg">
+          {{ d.covers }}
+        </dd>
+        <dt
+          class="text-fg-muted">
+          Last updated
+        </dt>
+        <dd
+          class="col-span-2 text-fg">
+          <time
+            datetime="{{ d.last_updated | date: '%Y-%m-%d' }}">{{ d.last_updated | date: "%B %-d, %Y" }}</time>
+        </dd>
+        <dt
+          class="text-fg-muted">
+          Source
+        </dt>
+        <dd
+          class="col-span-2">
+          <ul
+            class="space-y-1">
+            {% for s in d.sources %}
+            <li>
+              <a
+                href="{{ s.url }}"
+                class="text-accent underline hover:text-accent-hover">{{ s.name }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </dd>
+        <dt
+          class="text-fg-muted">
+          Data file
+        </dt>
+        <dd
+          class="col-span-2">
+          <a
+            href="https://github.com/afomi/opensolano/blob/HEAD/{{ d.file }}"
+            class="break-all text-accent underline hover:text-accent-hover">{{ d.file }}</a>
+        </dd>
+      </dl>
+    </section>
+    {% endfor %}
+  </div>
+
+  <p
+    class="mt-10 max-w-prose text-fg-muted">
+    Looking for something else, or found a mistake?
+    <a
+      href="mailto:ryan@civic.studio?subject=OpenSolano%20dataset"
+      class="text-accent underline hover:text-accent-hover">Email us</a>.
+  </p>
+</main>
