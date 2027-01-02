@@ -1,0 +1,57 @@
+{% comment %}
+  Schema.org Article data for a post, for search engines.
+  Usage: {% raw %}{% include article-schema.html %}{% endraw %} in _layouts/post.html.
+  Reads from the post: title, date, and when set: description, image, author, last_modified_at.
+  The author is a key in _data/authors.yml or a name and website in the post itself, as in the layout.
+  A post with no known author is credited to OpenSolano.
+  The publisher matches the Organization data in _layouts/default.html.
+  Dates carry no time, because posts record only the day.
+  Checked by scripts/test_article_schema.rb.
+{% endcomment %}
+{% assign article_author = site.data.authors[page.author] | default: page.author %}
+{% assign article_logo = '/assets/images/logo2.png' | absolute_url %}
+{% capture article_json %}
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  {% if page.description %}
+  "description": {{ page.description | jsonify }},
+  {% endif %}
+  {% if page.image %}
+  "image": {{ page.image | absolute_url | jsonify }},
+  {% endif %}
+  "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
+  {% if page.last_modified_at %}
+  "dateModified": {{ page.last_modified_at | date: "%Y-%m-%d" | jsonify }},
+  {% endif %}
+  {% if article_author.name %}
+  "author": {
+    "@type": "Person",
+    {% if article_author.website %}
+    "url": {{ article_author.website | jsonify }},
+    {% endif %}
+    "name": {{ article_author.name | jsonify }}
+  },
+  {% else %}
+  "author": {
+    "@type": "Organization",
+    "url": {{ site.url | jsonify }},
+    "name": "OpenSolano"
+  },
+  {% endif %}
+  "publisher": {
+    "@type": "Organization",
+    "name": "OpenSolano",
+    "url": {{ site.url | jsonify }},
+    "logo": {{ article_logo | jsonify }}
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ page.url | absolute_url | jsonify }}
+  }
+}
+{% endcapture %}
+<script type="application/ld+json">
+{{ article_json | strip | replace: "</", "<\/" }}
+</script>
