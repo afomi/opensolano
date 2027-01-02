@@ -1,7 +1,7 @@
 {% comment %}
   Lens switcher for the budget-flow experiment pages.
   Usage: {% include budget-flow-lens-nav.html active="gf" %}
-  active: gf | citywide | acfr | vallejo | county
+  active: gf | citywide | acfr | fairfield | vallejo | county
 {% endcomment %}
 <style>
   .bfs-lens {
@@ -49,6 +49,11 @@
     href="/experiments/budget-flow-acfr"
     {% if include.active == "acfr" %}class="active" aria-current="page"{% endif %}>
     Vacaville · FY2024 actuals (ACFR)
+  </a>
+  <a
+    href="/experiments/budget-flow-fairfield"
+    {% if include.active == "fairfield" %}class="active" aria-current="page"{% endif %}>
+    Fairfield · General Fund
   </a>
   <a
     href="/experiments/budget-flow-vallejo"

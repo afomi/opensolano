@@ -1,0 +1,161 @@
+---
+layout: default
+title: "Budget Flow: Fairfield General Fund FY2026-27"
+description: "Where Fairfield's $160.2 million General Fund comes from and where it goes, from the city's FY2026-27 mid-cycle budget, including Measure P."
+permalink: /experiments/budget-flow-fairfield
+---
+
+<!-- Fairfield lens of the budget-flow series.
+     Data and page references: _data/budget_flows.yml, slug fairfield. -->
+{% include budget-flow-page-styles.html %}
+
+<main
+  class="page">
+  <div
+    class="inner">
+
+    <div
+      class="eyebrow">
+      OpenSolano / Experiments
+    </div>
+    <h1>Where Fairfield's Money Flows</h1>
+    <p
+      class="sub">
+      Fairfield's General Fund for FY2026-27, from each tax and fee to the departments it pays for.
+      The City Council adopted this mid-cycle budget on June 16, 2026.
+    </p>
+
+    {% include budget-flow-lens-nav.html active="fairfield" %}
+
+    <div
+      class="stats">
+      <div
+        class="stat">
+        <div
+          class="k">General Fund spending</div>
+        <div
+          class="v">$160.2M</div>
+        <div
+          class="n">Budgeted FY2026-27, including transfers out</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Revenue</div>
+        <div
+          class="v">$147.9M</div>
+        <div
+          class="n">Including $25.3M from Measure P</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Drawn from reserves</div>
+        <div
+          class="v">$12.3M</div>
+        <div
+          class="n">Covers spending above revenue</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Public safety share</div>
+        <div
+          class="v">61.4%</div>
+        <div
+          class="n">Police + Fire, $98.4M</div>
+      </div>
+      <div
+        class="stat">
+        <div
+          class="k">Per resident</div>
+        <div
+          class="v">$1,318</div>
+        <div
+          class="n">Spending &divide; 121,593 population</div>
+      </div>
+    </div>
+
+    <div
+      class="card">
+      {% include budget-flow-sankey.html jurisdiction="fairfield" %}
+    </div>
+
+    <div
+      class="prose">
+      <h2>How to read this</h2>
+      <p>
+        Money flows left to right: where it comes from, the General Fund in the middle, and where it goes.
+        Wider ribbons mean more dollars.
+        The table under the diagram lists every line.
+      </p>
+      <p>
+        Two sales taxes together bring in $57.7 million: the city's share of the regular sales tax and Measure P.
+        Property taxes bring in $33.6 million, including $9.7 million from former redevelopment areas.
+        Police and Fire account for $98.4 million of spending.
+      </p>
+
+      <h2>How reserves fill the gap</h2>
+      <p>
+        The budget spends $12.3 million more than it brings in, and reserves cover the difference.
+      </p>
+      <ul>
+        <li>
+          The unassigned General Fund reserve goes from $43.8 million to $31.4 million over the year.
+          That is 20% of ongoing spending, which is the city's minimum target.
+        </li>
+        <li>
+          The city's forecast has that reserve below the target in FY2027-28 and used up by FY2029-30, unless revenue or spending changes.
+        </li>
+        <li>
+          The forecast leaves out any future sales tax measure.
+          In May 2025 the council funded public outreach on a possible one.
+        </li>
+        <li>
+          The city is keeping 20.5 positions frozen and has eliminated 4 to slow spending.
+        </li>
+      </ul>
+
+      <h2>Methodology &amp; sources</h2>
+      <p>
+        Budget figures come from the <strong>City of Fairfield Mid-Cycle Budget Update for FY 2025-26 and 2026-27</strong>
+        (<a href="https://www.fairfield.ca.gov/home/showpublisheddocument/15011/639184083795600000">PDF</a>):
+        the budget message (pp. 3-8), the General Fund summary (p. 16) and the transfer detail (p. 17).
+        Population comes from the city's annual report for the year ended June 30, 2026 (p. 170).
+      </p>
+      <p>
+        The two sides match within $1 of rounding:
+        $147,919,740 revenue + $12,313,512 from reserves = $160,233,252 spending.
+      </p>
+      <ul>
+        <li>
+          <strong>Measure P is part of the total.</strong>
+          The summary lists what Measure P brings in, and doesn't list its spending separately.
+        </li>
+        <li>
+          <strong>Transfers count on both sides.</strong>
+          The General Fund receives $3.3 million from special tax districts and sends $5.0 million to other funds.
+        </li>
+        <li>
+          <strong>Housing support depends on a property sale.</strong>
+          The budget sets aside $1.1 million.
+          The city says that would be nearly $2.0 million if the Sam Yeto property doesn't sell during the year.
+        </li>
+        <li>
+          <strong>General Fund only.</strong>
+          Water, housing, capital projects and other funds are separate.
+          Spending across all budgeted funds is $405.6 million (p. 18).
+        </li>
+      </ul>
+    </div>
+
+    <div
+      class="footnote">
+      This is the adopted budget, so actual spending will differ.
+      The data lives in
+      <a href="https://github.com/afomi/opensolano">the site repository</a> (<code>_data/budget_flows.yml</code>).
+      Questions or corrections: <a href="mailto:ryan@civic.studio">ryan@civic.studio</a>.
+    </div>
+
+  </div>
+</main>

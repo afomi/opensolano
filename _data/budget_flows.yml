@@ -1084,3 +1084,181 @@ jurisdictions:
         note: >-
           This year's Measure P revenue of $18,415,000 less
           $12,323,250 budgeted, as printed on p. 80.
+
+  - slug: fairfield
+    name: City of Fairfield
+    fund: General Fund (including Measure P)
+    fiscal_year: FY2026-27
+    population: 121593
+    hub_label: General Fund
+    total_official: 160233252
+    source:
+      title: City of Fairfield Mid-Cycle Budget Update, FY 2025-26 and 2026-27
+      publisher: City of Fairfield Finance Department
+      url: https://www.fairfield.ca.gov/home/showpublisheddocument/15011/639184083795600000
+      pages: >-
+        General Fund Budget Summary (p. 16); General Fund Transfer Detail
+        (p. 17); City Manager Budget Message (pp. 3-8); All Budgeted Funds
+        Summary (p. 18). Resolution 2026-114 (pp. 74-75). Population from the annual report for the year ended
+        June 30, 2026 (Table 16, p. 170).
+      basis: FY 2026-27 Budget column; adopted June 16, 2026
+      retrieved: "2027-01-01"
+      notes: >-
+        Revenue lines add up to the printed $147,919,740. Spending lines add
+        up to $160,233,251, $1 below the printed $160,233,252 because of
+        rounding. The $12,313,512 between them is drawn from reserves.
+
+    groups:
+      - key: taxes
+        label: Taxes
+        side: revenue
+      - key: fees
+        label: Fees and permits
+        side: revenue
+      - key: other-revenue
+        label: Other revenue
+        side: revenue
+      - key: transfers-reserves
+        label: Transfers & reserves
+        side: revenue
+        neutral: true
+      - key: public-safety
+        label: Public safety
+        side: spending
+      - key: community
+        label: Community services
+        side: spending
+      - key: administration
+        label: Administration
+        side: spending
+      - key: public-works
+        label: Public works
+        side: spending
+        direct: true
+      - key: non-departmental
+        label: Non-departmental
+        side: spending
+        direct: true
+      - key: transfers-out
+        label: Transfers to other funds
+        side: spending
+        neutral: true
+
+    flows:
+      # ---- Revenue (p. 16)
+      - name: Sales tax
+        amount: 32333989
+        group: taxes
+      - name: Measure P sales tax
+        amount: 25339563
+        group: taxes
+      - name: Property tax
+        amount: 23908249
+        group: taxes
+      - name: Motor vehicle taxes and fees
+        amount: 15168140
+        group: taxes
+      - name: Utility and franchise taxes
+        amount: 13361950
+        group: taxes
+      - name: Redevelopment-area property tax
+        amount: 9681411
+        group: taxes
+        note: >-
+          Printed as "Property Taxes-Former RDA" (p. 16).
+      - name: Other taxes
+        amount: 8094012
+        group: taxes
+      - name: Cannabis tax
+        amount: 1100000
+        group: taxes
+      - name: Charges for services
+        amount: 6890799
+        group: fees
+      - name: Licenses, permits and fines
+        amount: 4021956
+        group: fees
+      - name: Miscellaneous
+        amount: 2539218
+        group: other-revenue
+      - name: Investment income
+        amount: 1132554
+        group: other-revenue
+      - name: From other governments
+        amount: 1087000
+        group: other-revenue
+
+      # ---- Reserves (p. 16) and transfers in (p. 17)
+      - name: Drawn from reserves
+        amount: 12313512
+        group: transfers-reserves
+        note: >-
+          Printed as "Net Change" (p. 16): spending above revenue
+          for the year.
+      - name: Transfers from special tax districts
+        amount: 3260899
+        group: transfers-reserves
+        note: >-
+          From three community facilities districts (p. 17).
+
+      # ---- Spending by department (p. 16)
+      - name: Police
+        amount: 63085390
+        group: public-safety
+      - name: Fire
+        amount: 35329861
+        group: public-safety
+      - name: Parks and Recreation
+        amount: 8836169
+        group: community
+      - name: Community Development
+        amount: 6939744
+        group: community
+      - name: Housing
+        amount: 1009895
+        group: community
+      - name: City administration
+        amount: 5993872
+        group: administration
+        note: >-
+          Printed as "Administration" (p. 16).
+      - name: Human Resources
+        amount: 1832133
+        group: administration
+      - name: Finance
+        amount: 1651323
+        group: administration
+      - name: Public Works
+        amount: 21206988
+        group: public-works
+      - name: Non-departmental costs
+        amount: 9368349
+        group: non-departmental
+
+      # ---- Transfers out (p. 17)
+      - name: Drainage maintenance
+        amount: 1117248
+        group: transfers-out
+      - name: Housing support
+        amount: 1101390
+        group: transfers-out
+        note: >-
+          Assumes the city sells the Sam Yeto property during the
+          year (p. 6).
+      - name: Landscape and lighting districts
+        amount: 1008620
+        group: transfers-out
+        note: >-
+          Printed as "Maintenance Districts" (p. 17).
+      - name: Energy project debt
+        amount: 987269
+        group: transfers-out
+        note: >-
+          The first year of payments on a $31 million citywide
+          energy conservation project (p. 6).
+      - name: Street projects
+        amount: 750000
+        group: transfers-out
+      - name: Cordelia Library
+        amount: 15000
+        group: transfers-out
