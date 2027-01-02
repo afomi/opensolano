@@ -7,7 +7,6 @@ This documents the domain entities, their attributes, and relationships. It form
 ```mermaid
 erDiagram
     JURISDICTION ||--o{ AGENCY : contains
-    JURISDICTION ||--o{ NEWS : has
     AGENCY ||--o{ BODY : has
     AGENCY ||--o{ POSITION : has
     AGENCY ||--o{ SERVICE : provides
@@ -120,15 +119,6 @@ erDiagram
         date last_updated
     }
 
-    NEWS {
-        string id PK
-        string city FK
-        string title
-        string url
-        date date
-        string summary
-    }
-
     MEETUP_EVENT {
         string id PK
         date date
@@ -160,7 +150,6 @@ erDiagram
 | TAG | Implicit in post frontmatter | Active | No standalone tag definitions; derived from post `tags[]`. |
 | DATASET | `_data/datasets.yml` | Active | 5 dataset catalog entries. No actual downloadable files yet. |
 | BUDGET_DATA | Planned | Missing | Referenced in stories (RS-1) but no data files exist. |
-| NEWS | `_data/solano_city_news.yml` | Active | Weekly city news highlights. |
 | MEETUP_EVENT | Hardcoded in `meetup.html` | Partial | No structured data; date/location are in page HTML. |
 | MEETUP_SIGNUP | External (Airtable) | External | Signup form posts to Airtable; no local data. |
 
