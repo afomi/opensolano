@@ -146,8 +146,12 @@
     {% endif %}
     
     <!-- Additional Meta Tags -->
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
+    <meta
+      name="robots"
+      content="{% if page.noindex %}noindex{% else %}index, follow{% endif %}">
+    <meta
+      name="googlebot"
+      content="{% if page.noindex %}noindex{% else %}index, follow{% endif %}">
     <meta name="geo.region" content="US-CA">
     <meta name="geo.placename" content="Solano County, California">
     <meta name="ICBM" content="38.2444, -121.9681">
