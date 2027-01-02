@@ -4,11 +4,21 @@ title: Bodies
 permalink: /bodies/
 ---
 
-<main class="isolate">
-  <!-- Hero section -->
-  <div
-    class="relative isolate -z-10 overflow-hidden bg-gradient-to-b from-indigo-100/20 pt-14"
-  >
-
-  </div>
+<main
+  class="mx-auto max-w-7xl px-6 pt-28 pb-16 lg:px-8">
+  <h1
+    class="text-3xl font-bold tracking-tight text-fg sm:text-4xl">
+    Bodies
+  </h1>
+  <ul
+    class="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+    {% assign records = site.bodies | sort: "name" %}
+    {% for record in records %}
+    <li>
+      <a
+        href="/bodies/{{ record.slug }}"
+        class="text-accent underline hover:text-accent-hover">{{ record.name }}</a>
+    </li>
+    {% endfor %}
+  </ul>
 </main>

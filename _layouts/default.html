@@ -1,6 +1,11 @@
 {%- assign page_title = page.title | default: site.title -%}
-{%- if page.collection == "bodies" -%}
+{%- if page.collection == "bodies" or page.collection == "agencies" -%}
   {%- assign page_title = page.name -%}
+{%- elsif page.collection == "positions" -%}
+  {%- assign page_title = page.label -%}
+  {%- if page.role.size > 0 -%}
+    {%- assign page_title = page.label | append: ", " | append: page.role -%}
+  {%- endif -%}
 {%- endif -%}
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: "en-US" }}">
