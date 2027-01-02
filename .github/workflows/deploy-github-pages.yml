@@ -4,7 +4,6 @@ on:
   push:
     branches:
     - main
-    - develop
   workflow_dispatch:
 
 permissions:
@@ -65,8 +64,7 @@ jobs:
         with:
           path: _site
 
-  # Both branches deploy to the single Pages environment (matching the old
-  # S3 workflow's behavior) — the most recent push to either branch is live.
+  # Every push to main goes live.
   deploy:
     needs: build
     runs-on: ubuntu-latest
