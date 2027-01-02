@@ -54,3 +54,4 @@ exclude:
   - scripts/test_feedback_page.rb
   - docs/PARK_FEEDBACK.md
   - scripts/test_datasets.rb
+  - docs/PRODUCT.md
