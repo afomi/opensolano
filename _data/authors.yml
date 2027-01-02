@@ -9,7 +9,7 @@ ryan_wold:
   twitter: "@randw"
   website: "https://civic.studio"
   avatar: "/assets/images/authors/ryan-wold.png"
-  avatar_placeholder: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+  avatar_placeholder: "/assets/images/authors/ryan-wold-photo.png"
   location: "Solano County, CA"
   
   # Decentralized Identity (DID) support
@@ -17,11 +17,14 @@ ryan_wold:
   did_document_url: "https://civic.studio/.well-known/did.json"
   
   # Verifiable credentials and attestations
+  # Placeholder: Idealville is a made-up city, and this shows the format only.
   credentials:
-    - type: "CivicAnalystCredential"
-      issuer: "did:web:solano.gov"
+    - type: "ExampleCivicAnalystCredential"
+      issuer: "did:web:idealville.example"
+      issuer_name: "City of Idealville (made up)"
       issued: "2023-01-15"
+      placeholder: true
   
   # Social/professional verification
   keybase: "ryanwold"
-  orcid: "0000-0000-0000-0000"
+  orcid: "0000-0000-0000-0000" # placeholder
