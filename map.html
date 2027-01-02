@@ -29,7 +29,7 @@ permalink: /map/
       </div>
       <div>
         <h1 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Solano County Map</h1>
-        <p class="mt-2 text-lg leading-8 text-gray-600">Jurisdictions, boundaries, and parks across the county</p>
+        <p class="mt-2 text-lg leading-8 text-gray-600">City boundaries across Solano County, and parks in Vacaville</p>
       </div>
     </div>
   </section>
@@ -150,8 +150,8 @@ permalink: /map/
         </div>
         <dl class="space-y-1 text-sm text-gray-500">
           <div class="flex justify-between">
-            <dt>Population</dt>
-            <dd class="text-gray-900 font-medium">{{ city.population | round }}</dd>
+            <dt>Population, {{ site.data.per_resident.fiscal_year }}</dt>
+            <dd class="text-gray-900 font-medium">{% assign r = site.data.per_resident.cities | where: 'name', city.name | first %}{{ r.population | number_with_delimiter }}</dd>
           </div>
           {% if city.agency_count %}
           <div class="flex justify-between">
@@ -183,6 +183,11 @@ permalink: /map/
           class="underline hover:text-gray-700"
           target="_blank"
           rel="noopener">Jurisdictional</a>.
+        Population estimates from the <a
+          href="{{ site.data.per_resident.sources.revenue }}"
+          class="underline hover:text-gray-700"
+          target="_blank"
+          rel="noopener">State Controller</a>, {{ site.data.per_resident.fiscal_year }}.
         Parks data from City of Vacaville GIS (shapefile converted to GeoJSON).
         Neighborhood association boundaries from the City's public VNA GIS layer.
       </p>
@@ -222,7 +227,7 @@ permalink: /map/
       slug: "{{ city.slug }}",
       name: "{{ city.name }}",
       center: [{{ city.center[0] }}, {{ city.center[1] }}],
-      population: {{ city.population }}
+      population: {% assign r = site.data.per_resident.cities | where: 'name', city.name | first %}{{ r.population }}
     }{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ];
@@ -243,14 +248,21 @@ permalink: /map/
   }).addTo(map);
 
   // --- Load real boundary GeoJSON from jurisdictional.org ---
+  // State Controller population estimates, the same ones the per resident page uses
+  var POPULATION = {
+    {% for c in site.data.per_resident.cities %}
+    "{{ c.name }}": {{ c.population }}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  };
+
   var GEOJSON_FILES = [
-    { file: 'benicia.geojson', slug: 'benicia', name: 'Benicia', population: 28281 },
-    { file: 'dixon.geojson', slug: 'dixon', name: 'Dixon', population: 21347 },
-    { file: 'fairfield.geojson', slug: 'fairfield', name: 'Fairfield', population: 119881 },
-    { file: 'rio-vista.geojson', slug: 'riovista', name: 'Rio Vista', population: 10211 },
-    { file: 'suisun-city.geojson', slug: 'suisun-city', name: 'Suisun City', population: 29541 },
-    { file: 'vacaville.geojson', slug: 'vacaville', name: 'Vacaville', population: 103590 },
-    { file: 'vallejo.geojson', slug: 'vallejo', name: 'Vallejo', population: 121692 }
+    { file: 'benicia.geojson', slug: 'benicia', name: 'Benicia', population: POPULATION['Benicia'] },
+    { file: 'dixon.geojson', slug: 'dixon', name: 'Dixon', population: POPULATION['Dixon'] },
+    { file: 'fairfield.geojson', slug: 'fairfield', name: 'Fairfield', population: POPULATION['Fairfield'] },
+    { file: 'rio-vista.geojson', slug: 'riovista', name: 'Rio Vista', population: POPULATION['Rio Vista'] },
+    { file: 'suisun-city.geojson', slug: 'suisun-city', name: 'Suisun City', population: POPULATION['Suisun City'] },
+    { file: 'vacaville.geojson', slug: 'vacaville', name: 'Vacaville', population: POPULATION['Vacaville'] },
+    { file: 'vallejo.geojson', slug: 'vallejo', name: 'Vallejo', population: POPULATION['Vallejo'] }
   ];
 
   var boundaryLayer = L.layerGroup().addTo(map);
@@ -451,7 +463,7 @@ permalink: /map/
     nameEl.textContent = props.name;
     var html = '';
     if (props.population) {
-      html += '<p class="mb-1"><span class="font-medium text-gray-900">Population:</span> ' + props.population.toLocaleString() + '</p>';
+      html += '<p class="mb-1"><span class="font-medium text-gray-900">Population, {{ site.data.per_resident.fiscal_year }}:</span> ' + props.population.toLocaleString() + '</p>';
     }
     if (props.type) {
       html += '<p class="mb-1"><span class="font-medium text-gray-900">Type:</span> ' + props.type + '</p>';

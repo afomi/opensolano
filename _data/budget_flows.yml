@@ -29,7 +29,7 @@ jurisdictions:
     name: City of Vacaville
     fund: General Fund (including Measure M)
     fiscal_year: FY2025-26
-    population: 103590
+    population: 103181 # State Controller estimate, FY2024-25
     hub_label: General Fund
     total_official: 158392508
     source:
@@ -253,7 +253,7 @@ jurisdictions:
     name: City of Vacaville
     fund: All city funds (including Successor Agency)
     fiscal_year: FY2025-26
-    population: 103590
+    population: 103181 # State Controller estimate, FY2024-25
     hub_label: City Budget
     total_official: 301383523
     source:
@@ -431,7 +431,7 @@ jurisdictions:
     name: City of Vacaville
     fund: Government-wide actuals (accrual basis)
     fiscal_year: FY2023-24
-    population: 103590
+    population: 102173 # Same report, as used in _data/budgets.yml
     hub_label: Citywide Actuals
     total_official: 317148027
     source:
