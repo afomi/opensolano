@@ -1,6 +1,9 @@
-# Checks that every entry in _data/datasets.yml can be traced to its source.
+# Checks that every entry in _data/datasets.yml can be traced to its source,
+# and that the homepage lists the same entries.
 # Run: ruby scripts/test_datasets.rb
+require "bundler/setup"
 require "date"
+require "liquid"
 require "yaml"
 
 root = File.expand_path("..", __dir__)
@@ -22,5 +25,22 @@ datasets.each do |d|
   sources.each { |s| errors << "#{id}: a source needs a name and an https link" unless s["name"] && s["url"].to_s.start_with?("https://") }
 end
 
+# Render the homepage section with one extra entry: a list typed by hand would leave it out.
+extra = { "title" => "Sample entry", "description" => "Sample text", "page" => "/sample/", "last_updated" => Date.new(2001, 2, 3) }
+section = File.read(File.join(root, "index.html"))[/<!-- Datasets Section -->.*?(?=<!-- CTA Section for Datasets -->)/m]
+if section
+  listed = datasets + [extra]
+  html = Liquid::Template.parse(section).render("site" => { "data" => { "datasets" => listed } })
+  items = html.scan(%r{<li\b.*?</li>}m)
+  errors << "homepage: lists #{items.size} datasets, expected #{listed.size}" unless items.size == listed.size
+  listed.zip(items).each do |d, item|
+    next if item.nil?
+    shown = [%(href="#{d["page"]}"), d["title"], d["description"], %(datetime="#{d["last_updated"]}")]
+    shown.each { |text| errors << "homepage: #{d["title"]} is missing #{text}" unless item.include?(text) }
+  end
+else
+  errors << "homepage: the datasets section was not found in index.html"
+end
+
 abort(errors.map { |e| "FAIL: #{e}" }.join("\n")) unless errors.empty?
-puts "OK: #{datasets.size} datasets, each with a page, a data file, a date and a source"
+puts "OK: #{datasets.size} datasets, each with a page, a data file, a date and a source, and all on the homepage"
