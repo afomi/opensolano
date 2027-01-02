@@ -309,28 +309,28 @@ permalink: /contribute/
               For developers
             </h2>
             <p class="mt-2 text-gray-600">
-              If you write code, the site is Jekyll + Tailwind CSS, deployed to AWS via GitHub Actions.
+              If you write code, the site is Jekyll + Tailwind CSS, deployed to GitHub Pages by GitHub Actions.
             </p>
           </div>
         </div>
         <div class="mt-4 ml-14">
           <div class="bg-gray-900 rounded-lg p-5 text-sm">
             <pre class="text-gray-100 overflow-x-auto"><code><span class="text-gray-500"># Clone the repo</span>
-git clone https://github.com/opensolano/opensolano.github.io.git
-cd opensolano.github.io
+git clone https://github.com/afomi/opensolano.git
+cd opensolano
 
 <span class="text-gray-500"># Install dependencies</span>
 bundle install
 npm install
 
 <span class="text-gray-500"># Run the dev server</span>
-bundle exec jekyll serve</code></pre>
+npm run dev</code></pre>
           </div>
           <p class="mt-3 text-sm text-gray-600">
             Data lives in <code class="text-xs bg-gray-100 rounded px-1 py-0.5">_data/</code>.
             Content lives in <code class="text-xs bg-gray-100 rounded px-1 py-0.5">collections/</code>.
             Layouts are in <code class="text-xs bg-gray-100 rounded px-1 py-0.5">_layouts/</code>.
-            Check the README and CLAUDE.md for architecture details.
+            The README has more detail.
           </p>
         </div>
       </section>
